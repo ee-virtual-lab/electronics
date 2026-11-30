@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="مختبر الإلكترونيك الافتراضي: بورد تجارب أساسيات الإلكترونيك التفاعلي — لوحة عناصر، مجهزات، مولد إشارة، ملتيميترات وراسم إشارة.">
+<meta name="theme-color" content="#161d1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='10' y='10' width='24' height='24' rx='4' fill='%23b0591a'/%3E%3Crect x='16' y='16' width='12' height='12' rx='2' fill='white'/%3E%3Cg stroke='%23b0591a' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M16 4v6M22 4v6M28 4v6M16 34v6M22 34v6M28 34v6M4 16h6M4 22h6M4 28h6M34 16h6M34 22h6M34 28h6'/%3E%3C/g%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+</head>
+<body>
+<title>مختبر الإلكترونيك الافتراضي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Share+Tech+Mono&display=swap">
+<style>
+/* Workbench: graphite surfaces, copper traces as the accent, teal for live state; board full width, a dock of devices and LCD readouts below */
+:root{
+  --bg:#eceee9; --panel:#ffffff; --panel-2:#f6f7f3; --ink:#18201f; --muted:#5c6966; --line:#d3d9d4;
+  --copper:#b0591a; --copper-ink:#ffffff; --copper-soft:#f6e6d8; --teal:#0f766d; --teal-soft:#dcefeb;
+  --lcd:#cfdcbc; --lcd-ink:#1d2a17; --danger:#b3261e; --danger-soft:#fbe4e1; --stage:#d8d3c9;
+  --f-ui:'Readex Pro', 'Segoe UI', Tahoma, sans-serif;
+  --f-num:'JetBrains Mono', 'Share Tech Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1415; --panel:#161d1e; --panel-2:#1b2324; --ink:#e5ebe9; --muted:#95a5a2; --line:#283335;
+  --copper:#e48b3f; --copper-ink:#1a0f05; --copper-soft:#2d2015; --teal:#3cbcae; --teal-soft:#14302c;
+  --lcd:#1f2d24; --lcd-ink:#b8f0a8; --danger:#ff7b6e; --danger-soft:#3a1915; --stage:#262e2f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1415; --panel:#161d1e; --panel-2:#1b2324; --ink:#e5ebe9; --muted:#95a5a2; --line:#283335;
+  --copper:#e48b3f; --copper-ink:#1a0f05; --copper-soft:#2d2015; --teal:#3cbcae; --teal-soft:#14302c;
+  --lcd:#1f2d24; --lcd-ink:#b8f0a8; --danger:#ff7b6e; --danger-soft:#3a1915; --stage:#262e2f; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1720px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+/* header band with a copper trace along its bottom edge */
+.mast{background:var(--panel);border-bottom:1px solid var(--line);position:relative}
+.mast::after{content:"";position:absolute;inset:auto 0 -1px 0;height:3px;background:linear-gradient(90deg,transparent 0 6%,var(--copper) 6% 38%,transparent 38% 40%,var(--copper) 40% 41%,transparent 41% 60%,var(--teal) 60% 72%,transparent 72%)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:14px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.chip-ico{width:44px;height:44px;flex:none}
+.brand h1{margin:0;font-size:1.45rem;font-weight:700;letter-spacing:.2px;text-wrap:balance}
+.brand p{margin:0;color:var(--muted);font-size:.9rem}
+.btn{font-family:inherit;font-size:.86rem;font-weight:600;border-radius:999px;border:1.5px solid var(--copper);background:transparent;color:var(--copper);padding:6px 16px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--copper-soft)}
+.btn.solid{background:var(--copper);color:var(--copper-ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,.sw:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main.wrap{padding-block:16px 36px;display:grid;gap:14px}
+/* board stage with its tool strip */
+.board-col{position:relative;min-width:0;display:flex;flex-direction:column;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.bar .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bar .lbl{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.3px}
+.bar .sep{width:1px;height:22px;background:var(--line)}
+.bar .end{margin-inline-start:auto}
+.tb{font-family:inherit;font-size:.82rem;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 11px;cursor:pointer;white-space:nowrap}
+.tb:hover{border-color:var(--copper);color:var(--copper)}
+.tb:disabled{opacity:.4;cursor:not-allowed}
+.tb[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.tb.sq{width:32px;padding:5px 0;font-size:1rem;line-height:1.1}
+.tb.accent{background:var(--copper);border-color:var(--copper);color:var(--copper-ink)}
+.tb.accent:hover{color:var(--copper-ink);filter:brightness(1.08)}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);outline:1.5px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-checked="true"]{outline:2.5px solid var(--copper)}
+.board-wrap{background:var(--stage);overflow:hidden;touch-action:none;position:relative}
+#board{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.hint{margin:0;padding:8px 14px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+.board-col.full{position:fixed;inset:0;z-index:25;border-radius:0;border:0;padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)}
+.board-col.full .board-wrap,.board-col:fullscreen .board-wrap{flex:1;min-height:0}
+.board-col.full #board,.board-col:fullscreen #board{height:100%}
+.board-col.full .hint,.board-col:fullscreen .hint{display:none}
+/* dock under the board: devices and live readouts */
+.dock{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.6fr);gap:14px;align-items:start}
+@media (max-width:980px){.dock{grid-template-columns:minmax(0,1fr)}}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sec h2{margin:0;font-size:.95rem;font-weight:700;letter-spacing:.3px}
+.sec h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--copper);margin-inline-end:8px;vertical-align:middle}
+.sec small{color:var(--muted);font-size:.8rem}
+.devs{display:flex;flex-wrap:wrap;gap:6px}
+.devs button{font-family:inherit;font-size:.82rem;font-weight:500;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:5px 12px;cursor:pointer}
+.devs button:hover{border-color:var(--teal);color:var(--teal)}
+.rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.rd div{display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel-2);min-width:0}
+.rd span{font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.rd b{font-family:var(--f-num);font-weight:700;font-size:.95rem;background:var(--lcd);color:var(--lcd-ink);border-radius:6px;padding:3px 8px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;white-space:pre-wrap;text-align:left}
+.alert{background:var(--danger-soft);border:1px solid var(--danger);border-radius:12px;padding:8px 12px;font-size:.88rem}
+.alert strong{color:var(--danger)}
+.alert p{margin:2px 0 0}
+/* board svg */
+#board text{font-family:Arial, 'Helvetica Neue', sans-serif}
+.term{cursor:crosshair}
+.term:hover .hole{stroke:#ffcf33;stroke-width:2}
+.term.src .hole{stroke:#ffcf33;stroke-width:2.4}
+.wire-core{fill:none;stroke-width:4.2;stroke-linecap:round}
+.wire-shadow{fill:none;stroke:rgba(0,0,0,.28);stroke-width:6.6;stroke-linecap:round}
+.wire-sel{fill:none;stroke:#ffcf33;stroke-width:8;stroke-linecap:round;opacity:.55}
+#board.ghost .wire{opacity:.25}
+.temp{fill:none;stroke-width:3.4;stroke-dasharray:6 5;stroke-linecap:round}
+.ctl{cursor:pointer}
+.ctl:hover > .hl{stroke:#ffcf33;stroke-width:1.6}
+.seg{font-family:'Share Tech Mono', ui-monospace, monospace!important}
+/* guide */
+.guide{position:fixed;inset:0;z-index:30;background:rgba(8,12,12,.6);display:grid;place-items:center;padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.guide-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--copper);border-radius:16px;width:min(720px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.guide-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.guide-head h2{margin:0;font-size:1.1rem}
+.guide-body{padding:14px 20px 20px;overflow-y:auto;display:grid;gap:10px}
+.guide-body ol{margin:0;padding-inline-start:22px;display:grid;gap:7px}
+.guide-body li::marker{color:var(--copper);font-weight:700}
+.muted{color:var(--muted);font-size:.86rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<header class="mast" dir="rtl" lang="ar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="chip-ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="4" fill="var(--copper)"/><rect x="16" y="16" width="12" height="12" rx="2" fill="var(--panel)"/><g stroke="var(--copper)" stroke-width="2.2" stroke-linecap="round"><path d="M16 4v6M22 4v6M28 4v6M16 34v6M22 34v6M28 34v6M4 16h6M4 22h6M4 28h6M34 16h6M34 22h6M34 28h6"/></g></svg>
+      <div>
+        <h1>مختبر الإلكترونيك الافتراضي</h1>
+        <p>بورد تجارب أساسيات الإلكترونيك: اربط الدوائر، شغّل المجهز والمولد، واقرأ الملتيميتر وراسم الإشارة.</p>
+      </div>
+    </div>
+    <button id="guide-btn" class="btn">دليل الاستخدام</button>
+  </div>
+</header>
+
+<main class="wrap" dir="rtl" lang="ar">
+  <section class="board-col" id="board-col">
+    <div class="bar" role="toolbar" aria-label="أدوات البورد">
+      <div class="grp" id="swatches" role="radiogroup" aria-label="لون السلك"><span class="lbl">لون السلك</span></div>
+      <span class="sep"></span>
+      <div class="grp">
+        <button id="del-wire" class="tb" disabled>حذف السلك</button>
+        <button id="undo-btn" class="tb" disabled title="Ctrl+Z">تراجع</button>
+        <button id="clear-wires" class="tb">إزالة كل الأسلاك</button>
+        <button id="ghost-wires" class="tb" aria-pressed="false">أسلاك شفافة</button>
+      </div>
+      <div class="grp end">
+        <button id="zoom-out" class="tb sq" title="تصغير" aria-label="تصغير">−</button>
+        <button id="zoom-in" class="tb sq" title="تكبير" aria-label="تكبير">+</button>
+        <button id="zoom-reset" class="tb" title="عرض البورد كاملاً">البورد كامل</button>
+        <button id="full-btn" class="tb accent" title="كامل الشاشة">⛶ كامل الشاشة</button>
+      </div>
+    </div>
+    <div class="board-wrap" id="board-wrap" dir="ltr">
+      <svg id="board" viewBox="0 0 1600 750" role="application" aria-label="بورد مختبر أساسيات الإلكترونيك"></svg>
+    </div>
+    <p class="hint">اسحب من نقطة توصيل إلى أخرى لربط سلك، أو اضغط النقطتين واحدة بعد الأخرى. المقابض: الضغط يزيد، الزر الأيمن ينقص، والسحب يغيّر بسلاسة. للتكبير: عجلة الماوس أو إصبعين، واسحب المكان الفارغ لتحريك البورد.</p>
+  </section>
+
+  <div class="dock">
+    <section class="sec">
+      <div class="sec-h"><h2>الأجهزة</h2><small>اضغط جهازاً لتكبيره</small></div>
+      <div class="devs" id="devs"></div>
+    </section>
+    <section class="sec">
+      <div class="sec-h"><h2>القراءات</h2><small>تتحدث مباشرة</small></div>
+      <div class="rd" id="readings"></div>
+      <div class="alert" id="alerts" hidden></div>
+      <button id="repair" class="btn" hidden>استبدال العناصر التالفة والفيوزات</button>
+    </section>
+  </div>
+</main>
+
+<div class="guide" id="guide" hidden dir="rtl" lang="ar">
+  <div class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="guide-head"><h2 id="guide-title">دليل الاستخدام</h2><button id="guide-close" class="btn solid">ابدأ</button></div>
+    <div class="guide-body">
+      <p>هذا البورد نسخة من بورد مختبر أساسيات الإلكترونيك: لوحة العناصر في الوسط، والمقاييس والمجهزات حولها.</p>
+      <ol>
+        <li><b>ربط الأسلاك:</b> اسحب من نقطة توصيل إلى أخرى، أو اضغط النقطتين واحدة بعد الأخرى. اختر لون السلك من الشريط. اضغط على السلك لتحديده ثم «حذف السلك».</li>
+        <li><b>المجهز (DC POWER SUPPLY):</b> شغّله بالمفتاح الأحمر، واضبط الجهد بمقبض VOLTAGE (0 إلى 15 V). أقصى تيار 2 A.</li>
+        <li><b>مولد الإشارة VC2002:</b> WAVE يغيّر شكل الموجة، RANGE يغيّر مدى التردد، FADJ يضبط التردد، AADJ يضبط السعة، و 20dB و 40dB للتوهين. الإشارة تخرج من OUT والأرضي ⏚.</li>
+        <li><b>المحولة على لوحة العناصر:</b> تعمل بمفتاح البورد البرتقالي على اليمين (المصباح الأحمر يضيء)، وتعطي 6 V – 0 – 6 V متناوب.</li>
+        <li><b>الملتيميتر:</b> أدر القرص على الكمية والمدى، واربط COM مع VΩ للجهد والمقاومة، أو COM مع mA للتيار (على التوالي). القراءة "1" تعني تجاوز المدى.</li>
+        <li><b>راسم الإشارة:</b> أدخل الإشارة على CH1 أو CH2 (الطرف الأحمر) والأسود أرضي. اضبط VOLTS/DIV و TIME/DIV، و MODE لعرض قناة أو قناتين.</li>
+      </ol>
+      <p class="muted">انتبه: ربط الملتيميتر على مدى التيار مباشرة على مصدر يحرق فيوزه، والتيار العالي يحرق الثنائي الضوئي. زر «استبدال العناصر التالفة» يصلحها.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('board');
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ================= svg helpers ================= */
+function el(tag, attrs = {}, parent = svg, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+const defs = el('defs');
+const glowF = el('filter', { id: 'glow', x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs);
+el('feGaussianBlur', { stdDeviation: 1.4, result: 'b' }, glowF);
+const gm = el('feMerge', {}, glowF); el('feMergeNode', { in: 'b' }, gm); el('feMergeNode', { in: 'SourceGraphic' }, gm);
+const gStatic = el('g'), gWires = el('g'), gTerms = el('g'), gTemp = el('g', { 'pointer-events': 'none' });
+let G = gStatic;
+let FONT_K = 1;   // instruments' printed labels are drawn a little larger than true scale, for readability
+const T = (x, y, s, size = 8, fill = '#222', extra = {}) => el('text', Object.assign({ x, y, 'font-size': +(size * FONT_K).toFixed(2), fill, 'text-anchor': 'middle' }, extra), G, s);
+const R = (x, y, w, h, fill, extra = {}) => el('rect', Object.assign({ x, y, width: w, height: h, fill }, extra), G);
+const C = (cx, cy, r, fill, extra = {}) => el('circle', Object.assign({ cx, cy, r, fill }, extra), G);
+const L = (x1, y1, x2, y2, stroke = '#222', w = 1.2, extra = {}) => el('line', Object.assign({ x1, y1, x2, y2, stroke, 'stroke-width': w, 'stroke-linecap': 'round' }, extra), G);
+const P = (d, stroke = '#222', w = 1.2, extra = {}) => el('path', Object.assign({ d, stroke, 'stroke-width': w, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, extra), G);
+
+/* ================= terminals ================= */
+const TERMS = {};
+const COLORS = { red: '#d0202f', black: '#1c1d21', blue: '#1e66d0', yellow: '#e2b000', green: '#23905a', white: '#e8e8e8' };
+const COLOR_NAMES = { red: 'أحمر', black: 'أسود', blue: 'أزرق', yellow: 'أصفر', green: 'أخضر', white: 'أبيض' };
+// kind: 'panel' socket on the component panel, 'red' / 'black' banana jack
+// a device drawn at its true size can be placed larger on the board: its group is scaled, and so are its terminals
+let TF = null;
+function term(id, x, y, kind = 'panel', label) {
+  const k = TF ? TF.k : 1;
+  if (TF) { x = TF.a + x * k; y = TF.b + y * k; }
+  TERMS[id] = { id, x, y, kind, label, k };
+}
+const PLACED = {};
+function place(name, box, X, Y, k, fn) {
+  const a = X - box[0] * k, b = Y - box[1] * k;
+  G = el('g', { transform: `translate(${a} ${b}) scale(${k})` }, gStatic);
+  TF = { a, b, k }; fn(); G = gStatic; TF = null;
+  PLACED[name] = [X, Y, box[2] * k, box[3] * k];
+}
+function drawTerms() {
+  for (const id in TERMS) {
+    const t = TERMS[id];
+    const g = el('g', { class: 'term', 'data-tid': id }, gTerms);
+    el('title', {}, g, t.label || id);
+    const k = t.k || 1;
+    el('circle', { cx: t.x, cy: t.y, r: (t.kind === 'panel' || t.kind === 'pin' ? 8 : 9.5) * k, fill: 'transparent' }, g);
+    if (t.kind === 'pin') {
+      el('circle', { cx: t.x, cy: t.y, r: 3.4 * k, fill: '#111', stroke: '#444', 'stroke-width': .6 * k, class: 'hole' }, g);
+    } else if (t.kind === 'panel') {
+      el('circle', { cx: t.x, cy: t.y, r: 4.6 * k, fill: '#6b5a4a', stroke: '#2a221b', 'stroke-width': .7 * k, class: 'hole' }, g);
+      el('circle', { cx: t.x, cy: t.y, r: 2 * k, fill: '#111' }, g);
+    } else {
+      const col = t.kind === 'red' ? ['#c8102e', '#6d0716'] : t.kind === 'gray' ? ['#c9c2a8', '#77705c'] : ['#2a2c31', '#000'];
+      el('circle', { cx: t.x, cy: t.y, r: 6.4 * k, fill: col[0], stroke: col[1], 'stroke-width': k, class: 'hole' }, g);
+      el('circle', { cx: t.x, cy: t.y, r: 2.6 * k, fill: '#0c0c0c' }, g);
+    }
+  }
+}
+
+/* ================= state ================= */
+const STORE = 'elab-v1';
+const state = { wires: [], sel: null, color: 'red' };
+const inst = {
+  mains: false,                                             // board switch: the transformer on the panel
+  ps: [{ on: false, v: 5 }, { on: false, v: 5 }],            // DC supplies 0-15 V, 2 A
+  fg: { run: true, wave: 0, range: 2, k: 1, amp: 5, att20: false, att40: false, duty: 0.5 },
+  dm: [0, 1, 2, 3].map(() => ({ on: true, pos: 'DCV20', hold: false, fuse: true, shown: '' })),
+  bm: { on: true, pos: 'DCV20', hold: false, fuse: true, shown: '' },
+  sc: { on: true, v1: 7, v2: 7, c1: 'DC', c2: 'DC', p1: 0, p2: 0, ph: 0, mode: 'CH1', inv: false, t: 11, src: 'CH1', lvl: 0, tmode: 'AUTO' },
+  pot: [0.5, 0.5],
+  light: 0.6,   // 0, 0.3, 0.6, 1                                                // light on the phototransistor
+  burnt: {},                                                 // burnt LEDs
+};
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify({ wires: state.wires, color: state.color, inst })); } catch (e) {}
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (!s) return;
+    if (Array.isArray(s.wires)) state.wires = s.wires.filter(w => w && TERMS[w.a] && TERMS[w.b]);
+    if (s.color && COLORS[s.color]) state.color = s.color;
+    if (s.inst) deepAssign(inst, s.inst);
+  } catch (e) {}
+}
+function deepAssign(dst, src) {
+  for (const k in src) {
+    if (!(k in dst)) continue;
+    if (dst[k] && typeof dst[k] === 'object' && !Array.isArray(dst[k])) deepAssign(dst[k], src[k]);
+    else if (Array.isArray(dst[k]) && Array.isArray(src[k])) src[k].forEach((v, i) => { if (i < dst[k].length) { if (typeof dst[k][i] === 'object') deepAssign(dst[k][i], v); else dst[k][i] = v; } });
+    else if (typeof dst[k] === typeof src[k]) dst[k] = src[k];
+  }
+}
+
+/* ================= controls (knobs, buttons, switches) ================= */
+const CTL = {};
+// kind 'step': discrete (click +1, right-click -1, drag); 'cont': continuous 0..1 (or min..max)
+function ctl(id, spec, node) {
+  CTL[id] = spec; node.classList.add('ctl', 'clickable'); node.dataset.ctl = id;
+  if (spec.title) el('title', {}, node, spec.title);
+}
+let knobDrag = null;
+svg.addEventListener('contextmenu', e => { if (e.target.closest('[data-ctl]')) e.preventDefault(); });
+svg.addEventListener('pointerdown', e => {
+  const n = e.target.closest('[data-ctl]'); if (!n) return;
+  e.stopPropagation(); e.preventDefault();
+  const id = n.dataset.ctl, c = CTL[id];
+  knobDrag = { id, y: e.clientY, x: e.clientX, moved: false, btn: e.button, acc: 0 };
+  try { n.setPointerCapture(e.pointerId); } catch (_) {}
+});
+svg.addEventListener('pointermove', e => {
+  if (!knobDrag) return;
+  const c = CTL[knobDrag.id];
+  const dy = knobDrag.y - e.clientY + (e.clientX - knobDrag.x);
+  if (Math.abs(dy) > 4) knobDrag.moved = true;
+  if (!knobDrag.moved || !c.drag) return;
+  if (c.kind === 'cont') { c.change(dy / 160); knobDrag.y = e.clientY; knobDrag.x = e.clientX; }
+  else { knobDrag.acc += dy; knobDrag.y = e.clientY; knobDrag.x = e.clientX; while (Math.abs(knobDrag.acc) > 16) { c.change(Math.sign(knobDrag.acc)); knobDrag.acc -= 16 * Math.sign(knobDrag.acc); } }
+  changed(c);
+});
+svg.addEventListener('pointerup', e => {
+  if (!knobDrag) return;
+  const c = CTL[knobDrag.id], d = knobDrag; knobDrag = null;
+  if (d.moved && c.drag) return;
+  const dir = d.btn === 2 ? -1 : 1;
+  if (c.kind === 'cont') c.change(dir * (c.step || 0.02)); else c.change(dir);
+  changed(c);
+});
+svg.addEventListener('wheel', e => {
+  const n = e.target.closest('[data-ctl]'); if (!n) return;
+  e.preventDefault(); e.stopPropagation();
+  const c = CTL[n.dataset.ctl], dir = e.deltaY < 0 ? 1 : -1;
+  if (c.kind === 'cont') c.change(dir * (c.step || 0.02)); else c.change(dir);
+  changed(c);
+}, { passive: false });
+function changed(c) { if (c.topo !== false) invalidate(); renderStatic(); save(); }
+
+function knobGfx(x, y, r, color = '#d9d6cc', ptr = '#222') {
+  const g = el('g', {}, G);
+  el('circle', { cx: x, cy: y, r: r + 1.2, fill: 'rgba(0,0,0,.25)', class: 'hl', stroke: 'transparent' }, g);
+  el('circle', { cx: x, cy: y, r, fill: color, stroke: '#555', 'stroke-width': .7 }, g);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; el('line', { x1: x + Math.cos(a) * r * .78, y1: y + Math.sin(a) * r * .78, x2: x + Math.cos(a) * r, y2: y + Math.sin(a) * r, stroke: 'rgba(0,0,0,.18)', 'stroke-width': .6 }, g); }
+  const p = el('line', { x1: x, y1: y, x2: x, y2: y - r * .85, stroke: ptr, 'stroke-width': Math.max(1.2, r * .16), 'stroke-linecap': 'round' }, g);
+  return { g, p, x, y, r };
+}
+const setKnob = (k, frac, a0 = -135, a1 = 135) => { const a = (a0 + (a1 - a0) * frac) * Math.PI / 180; k.p.setAttribute('x2', k.x + Math.sin(a) * k.r * .85); k.p.setAttribute('y2', k.y - Math.cos(a) * k.r * .85); };
+function btnGfx(x, y, w, h, label, fill = '#ece6d2', size = 6) {
+  const g = el('g', {}, G);
+  el('rect', { x, y, width: w, height: h, rx: 1.5, fill, stroke: '#8d866f', 'stroke-width': .6, class: 'hl' }, g);
+  if (label) el('text', { x: x + w / 2, y: y + h + size * FONT_K + 1, 'font-size': +(size * FONT_K).toFixed(2), fill: '#222', 'text-anchor': 'middle' }, g, label);
+  return g;
+}
+
+/* ================= board drawing ================= */
+const UPD = [];   // dynamic redraw functions, run each frame
+function drawBoard() {
+  G = gStatic;
+  // wall and the board with its wooden frame
+  R(0, 0, 1600, 750, '#e9e4d8');
+  R(4, 46, 1592, 700, '#6a4b31', { rx: 6 });
+  R(16, 58, 1568, 676, '#efe9ee', { stroke: '#b9a58c', 'stroke-width': 1 });
+  R(694, 4, 194, 52, '#1f6fd0', { rx: 3 });
+  T(791, 36, 'Board 4', 30, '#fff', { 'font-weight': 700 });
+  // same arrangement as the real board, each device enlarged to use the whole board:
+  // generator and two meters on the left, the component panel in the middle, scope and two meters on the right,
+  // supplies and the bench meter along the bottom
+  FONT_K = 1;   place('لوحة العناصر', [557, 108, 445, 331], 478, 64, 1.45, drawPanel);
+  FONT_K = 1.2; place('مولد الإشارة', [259, 80, 266, 112], 52, 70, 1.4, () => drawFG(265, 86));
+  place('ملتيميتر 1', [275, 254, 106, 180], 60, 262, 1.4, () => drawDMM(0, 275, 254));
+  place('ملتيميتر 2', [406, 254, 106, 180], 250, 262, 1.4, () => drawDMM(1, 406, 254));
+  place('راسم الإشارة', [1054, 98, 308, 152], 1138, 64, 1.42, () => drawScope(1060, 104));
+  place('ملتيميتر 3', [1047, 260, 106, 180], 1150, 300, 1.4, () => drawDMM(2, 1047, 260));
+  place('ملتيميتر 4', [1160, 260, 106, 180], 1320, 300, 1.4, () => drawDMM(3, 1160, 260));
+  place('مفتاح البورد', [1488, 150, 64, 150], 1500, 330, 1.2, () => drawMains(1520, 166));
+  place('المجهز 1', [491, 574, 152, 152], 452, 562, 1.08, () => drawPS(0, 497, 580));
+  place('الملتيميتر المكتبي', [663, 464, 232, 108], 637, 568, 1.4, () => drawBench(669, 470));
+  place('المجهز 2', [915, 574, 152, 152], 985, 562, 1.08, () => drawPS(1, 921, 580));
+  FONT_K = 1;
+}
+
+/* ---- function generator VICTOR VC2002 ---- */
+const WAVES = ['sine', 'square', 'triangle'];
+const RANGES = [10, 100, 1e3, 1e4, 1e5, 1e6];   // top of each frequency range (Hz)
+const fgFreq = () => RANGES[inst.fg.range] * clamp(inst.fg.k, 0.1, 1);
+const fgVpp = () => inst.fg.amp * (inst.fg.att20 ? 0.1 : 1) * (inst.fg.att40 ? 0.01 : 1);
+function drawFG(x, y) {
+  const w = 254, h = 100;
+  R(x - 6, y - 6, w + 12, h + 12, '#3d332b', { rx: 3 });
+  R(x, y, w, h, '#ebe6cc', { rx: 4, stroke: '#a49c79' });
+  T(x + 64, y + 13, 'VICTOR', 9, '#c4141c', { 'font-weight': 700, 'font-style': 'italic', 'text-anchor': 'start' });
+  T(x + 246, y + 13, 'VC2002 FUNCTION SIGNAL GENERATOR', 5.4, '#222', { 'font-style': 'italic', 'text-anchor': 'end' });
+  R(x + 60, y + 19, 186, 26, '#1c2633', { rx: 2 });
+  const fdisp = T(x + 112, y + 39, '', 17, '#4dff8a', { class: 'seg', filter: 'url(#glow)' });
+  const adisp = T(x + 200, y + 39, '', 17, '#4dff8a', { class: 'seg', filter: 'url(#glow)' });
+  const ledHz = C(x + 160, y + 26, 1.6, '#401010'), ledk = C(x + 160, y + 38, 1.6, '#401010');
+  const ledm = C(x + 239, y + 26, 1.6, '#401010'), ledV = C(x + 239, y + 38, 1.6, '#401010');
+  T(x + 151, y + 28, 'Hz', 4.6, '#cfd', {}); T(x + 151, y + 40, 'kHz', 4.6, '#cfd', {});
+  // BNC output with its banana jacks for wiring
+  C(x + 14, y + 18, 8, '#c9c9c9', { stroke: '#666' }); C(x + 14, y + 18, 3, '#333');
+  T(x + 14, y + 33, 'OUT', 5.5);
+  term('FGo', x + 7, y + 46, 'red', 'مولد الإشارة: OUT'); term('FGg', x + 22, y + 46, 'black', 'مولد الإشارة: الأرضي');
+  // knobs DADJ, FADJ, AADJ
+  const kD = knobGfx(x + 40, y + 22, 8, '#8d9196'), kF = knobGfx(x + 16, y + 76, 9, '#8d9196'), kA = knobGfx(x + 46, y + 76, 9, '#8d9196');
+  T(x + 40, y + 38, 'DADJ', 4.6); T(x + 16, y + 94, 'FADJ', 4.6); T(x + 46, y + 94, 'AADJ', 4.6);
+  ctl('fg-duty', { kind: 'cont', drag: true, step: 0.02, change: d => { inst.fg.duty = clamp(inst.fg.duty + d * 0.6, 0.2, 0.8); }, title: 'DADJ: نسبة الموجة المربعة' }, kD.g);
+  ctl('fg-freq', { kind: 'cont', drag: true, step: 0.01, change: d => { inst.fg.k = clamp(inst.fg.k + d, 0.1, 1); }, title: 'FADJ: التردد' }, kF.g);
+  ctl('fg-amp', { kind: 'cont', drag: true, step: 0.01, change: d => { inst.fg.amp = clamp(Math.round((inst.fg.amp + d * 20) * 10) / 10, 0, 20); }, title: 'AADJ: السعة (حتى 20 Vpp)' }, kA.g);
+  // buttons
+  R(x + 66, y + 54, 180, 38, 'none', { stroke: '#555', 'stroke-width': .5 });
+  const B = (i, lab, fn, title) => { const b = btnGfx(x + 72 + i * 29, y + 62, 20, 12, lab, '#efe9d4', 5.4); ctl('fg-b' + i, { kind: 'step', change: d => { if (d > 0) fn(); }, title }, b); return b; };
+  const b20 = B(0, '20dB', () => { inst.fg.att20 = !inst.fg.att20; }, 'توهين 20dB (÷10)');
+  const b40 = B(1, '40dB', () => { inst.fg.att40 = !inst.fg.att40; }, 'توهين 40dB (÷100)');
+  B(2, 'WAVE', () => { inst.fg.wave = (inst.fg.wave + 1) % 3; }, 'تغيير شكل الموجة');
+  B(3, 'RANGE', () => { inst.fg.range = (inst.fg.range + 1) % RANGES.length; }, 'مدى التردد');
+  B(4, 'RUN', () => { inst.fg.run = !inst.fg.run; }, 'تشغيل/إيقاف الخرج');
+  B(5, 'RESET', () => { Object.assign(inst.fg, { run: true, wave: 0, range: 2, k: 1, amp: 5, att20: false, att40: false, duty: 0.5 }); }, 'إرجاع الإعدادات');
+  T(x + 96, y + 58, 'ATT', 4.6);
+  const waveIco = P('', '#222', .9);
+  UPD.push(() => {
+    const f = fgFreq(), v = fgVpp(), on = inst.fg.run;
+    fdisp.textContent = !on ? '-----' : f < 1000 ? f.toFixed(f < 100 ? 2 : 1).padStart(5, ' ') : (f / 1000).toFixed(f < 1e4 ? 3 : f < 1e5 ? 2 : 1);
+    adisp.textContent = !on ? '---' : v >= 1 ? v.toFixed(v < 10 ? 2 : 1) : (v * 1000).toFixed(v * 1000 < 10 ? 1 : 0);
+    ledHz.setAttribute('fill', on && f < 1000 ? '#ff3030' : '#401010'); ledk.setAttribute('fill', on && f >= 1000 ? '#ff3030' : '#401010');
+    ledV.setAttribute('fill', on && v >= 1 ? '#ff3030' : '#401010'); ledm.setAttribute('fill', on && v < 1 ? '#ff3030' : '#401010');
+    setKnob(kF, (inst.fg.k - 0.1) / 0.9); setKnob(kA, inst.fg.amp / 20); setKnob(kD, (inst.fg.duty - 0.2) / 0.6);
+    b20.firstChild.setAttribute('fill', inst.fg.att20 ? '#d6c48a' : '#efe9d4'); b40.firstChild.setAttribute('fill', inst.fg.att40 ? '#d6c48a' : '#efe9d4');
+    const wx = x + 130, wy = y + 52;
+    waveIco.setAttribute('d', inst.fg.wave === 0 ? `M${wx} ${wy} q3 -6 6 0 t6 0` : inst.fg.wave === 1 ? `M${wx} ${wy + 2} v-5 h6 v5 h6 v-5` : `M${wx} ${wy} l3 -4 l6 8 l3 -4`);
+  });
+}
+
+/* ---- component panel (the electronics board) ---- */
+// photo coordinates of the panel picture (828 × 583) → board coordinates
+const PS_ = 0.465, PX = (px) => 587 + px * PS_, PY = (py) => 138 + py * PS_;
+const RES_BANK = [['R100', 100, '100Ω'], ['R220', 220, '220Ω'], ['R470', 470, '470 Ω'], ['R500', 500, '500Ω'], ['R1k', 1e3, '1 KΩ'], ['R2k2', 2200, '2.2KΩ'],
+  ['R4k7', 4700, '4.7 KΩ'], ['R10k', 1e4, '10 KΩ'], ['R22k', 22e3, '22 KΩ'], ['R33k', 33e3, '33 KΩ'], ['R100k', 1e5, '100 KΩ'], ['R1M', 1e6, '1 MΩ']];
+const CAP_BANK = [['C100u', 100e-6, '100 µf'], ['C1u', 1e-6, '1µf'], ['C470a', 470e-6, '470µf'], ['C220u', 220e-6, '220µf'], ['C47u', 47e-6, '47µf'], ['C470b', 470e-6, '470µf']];
+const LINKS = [];
+const INK = '#1d1f23', BROWN = '#6e3b2a', BLUE = '#2a62c8', ORANGE = '#e0603a', CAPG = '#5fc02a';
+function arrowHead(x, y, ang, col, s = 2.6) {   // filled arrowhead with its tip at (x, y)
+  el('path', { d: `M0 0 L${-s * 1.6} ${-s * 0.8} L${-s * 1.6} ${s * 0.8} Z`, fill: col, transform: `translate(${x} ${y}) rotate(${ang * 180 / Math.PI})` }, G);
+}
+function arrowLine(x1, y1, x2, y2, col, w = 1.1) { L(x1, y1, x2, y2, col, w); arrowHead(x2, y2, Math.atan2(y2 - y1, x2 - x1), col, 2.5); }
+function drawPanel() {
+  const W = 828 * PS_, H = 583 * PS_;
+  R(PX(0) - 30, PY(0) - 30, W + 60, H + 60, '#2d2019', { rx: 10 });
+  R(PX(0) - 22, PY(0) - 22, W + 44, H + 44, '#4e3527', { rx: 7 });
+  R(PX(0) - 6, PY(0) - 6, W + 12, H + 12, '#fbfbfa', { rx: 2 });
+  const tp = (id, px, py, label, kind) => term(id, PX(px), PY(py), kind || 'panel', label);
+  // transformer 220 V / 6-0-6 V (orange)
+  // primary coil peaks at x 53, the two core lines at 63/67, the secondary coil peaks at 79 (as on the board)
+  let d = `M${PX(15)} ${PY(47)} H${PX(45)}`;
+  for (let i = 0; i < 3; i++) d += ` a${8 * PS_} ${16.3 * PS_} 0 0 1 0 ${32.6 * PS_}`;
+  d += ` H${PX(15)}`; P(d, ORANGE, 1.4);
+  L(PX(63), PY(47), PX(63), PY(146), ORANGE, 1.3); L(PX(67), PY(47), PX(67), PY(146), ORANGE, 1.3);
+  d = `M${PX(105)} ${PY(47)} H${PX(86)}`;
+  for (let i = 0; i < 4; i++) d += ` a${7 * PS_} ${12.2 * PS_} 0 0 0 0 ${24.5 * PS_}`;
+  d += ` H${PX(105)} M${PX(86)} ${PY(96)} H${PX(105)}`; P(d, ORANGE, 1.4);
+  T(PX(28), PY(96), '220 v', 6.4, '#666', { transform: `rotate(-90 ${PX(28)} ${PY(96)})`, 'font-weight': 700 });
+  T(PX(97), PY(66), '6v', 6.2, '#444', { 'font-weight': 700 }); T(PX(89), PY(90), '0', 6.2, '#444', { 'font-weight': 700 }); T(PX(94), PY(131), '6v', 6.2, '#444', { 'font-weight': 700 });
+  tp('TR1', 110, 45, 'المحولة: 6 V'); tp('TR0', 106, 95, 'المحولة: 0 (منتصف)'); tp('TR2', 113, 144, 'المحولة: 6 V');
+  // bridge rectifier (brown): from − to the ~ corners, from the ~ corners to +
+  const top = [PX(218), PY(55)], bot = [PX(219), PY(137)], lft = [PX(178), PY(97)], rgt = [PX(263), PY(98)];
+  P(`M${top[0]} ${top[1]} L${lft[0]} ${lft[1]} L${bot[0]} ${bot[1]} L${rgt[0]} ${rgt[1]} Z M${top[0]} ${top[1]} L${PX(218)} ${PY(35)} M${bot[0]} ${bot[1]} L${PX(219)} ${PY(155)} M${lft[0]} ${lft[1]} L${PX(152)} ${PY(97)} M${rgt[0]} ${rgt[1]} L${PX(286)} ${PY(98)}`, BROWN, 1.4);
+  [[lft, top], [rgt, top], [bot, lft], [bot, rgt]].forEach(([f, t]) => diodeMark((f[0] + t[0]) / 2, (f[1] + t[1]) / 2, Math.atan2(t[1] - f[1], t[0] - f[0]), BROWN, 4));
+  T(PX(218), PY(74), '+', 9.5, BROWN, { 'font-weight': 700 }); T(PX(219), PY(132), '−', 9.5, BROWN, { 'font-weight': 700 });
+  T(PX(192), PY(102), '~', 8, BROWN, { 'font-weight': 700 }); T(PX(249), PY(102), '~', 8, BROWN, { 'font-weight': 700 });
+  tp('BRp', 218, 35, 'القنطرة: +'); tp('BRa', 152, 97, 'القنطرة: ~'); tp('BRb', 286, 98, 'القنطرة: ~'); tp('BRn', 219, 155, 'القنطرة: −');
+  // JFETs (blue): P-channel on the left (arrow out), N-channel on the right (arrow in)
+  jfetSym(331, 80, 397, 39, 395, 125, 364, true);
+  tp('J1g', 331, 80, 'JFET قناة P: البوابة G'); tp('J1d', 397, 39, 'JFET قناة P: المصرف D'); tp('J1s', 395, 125, 'JFET قناة P: المنبع S');
+  jfetSym(433, 83, 493, 42, 493, 126, 463, false);
+  tp('J2g', 433, 83, 'JFET قناة N: البوابة G'); tp('J2d', 493, 42, 'JFET قناة N: المصرف D'); tp('J2s', 493, 126, 'JFET قناة N: المنبع S');
+  // zener diodes (anode left, cathode right)
+  [[1, 173], [2, 204]].forEach(([k, py]) => { L(PX(13), PY(py), PX(110), PY(py), INK, 1.35); zenerMark(PX(63), PY(py), INK); tp('Z' + k + 'a', 13, py, 'زينر ' + k + ': الأنود'); tp('Z' + k + 'k', 110, py, 'زينر ' + k + ': الكاثود'); });
+  // BJTs: PNP on the left, NPN on the right
+  bjtSym([240, 198], [303, 156], [303, 240], 273, true);
+  tp('Q1b', 240, 198, 'ترانزستور PNP: القاعدة B'); tp('Q1c', 303, 156, 'ترانزستور PNP: المجمع C'); tp('Q1e', 303, 240, 'ترانزستور PNP: الباعث E');
+  bjtSym([447, 197], [512, 155], [510, 239], 480, false);
+  tp('Q2b', 447, 197, 'ترانزستور NPN: القاعدة B'); tp('Q2c', 512, 155, 'ترانزستور NPN: المجمع C'); tp('Q2e', 510, 239, 'ترانزستور NPN: الباعث E');
+  // connection strips (holes joined together)
+  const strip = (name, px, ys, firstBlack) => {
+    for (let i = 1; i < ys.length; i++) L(PX(px), PY(ys[i - 1]), PX(px), PY(ys[i]), INK, 1.1);
+    ys.forEach((py, i) => { tp(name + i, px, py, 'نقطة ربط مشتركة', firstBlack && !i ? 'pin' : 'panel'); if (i) LINKS.push([name + '0', name + i]); });
+  };
+  strip('SA', 348, [150, 183, 220, 250]); strip('SB', 412, [150, 183, 220, 250]); strip('SC', 380, [322, 356, 390, 421], true);
+  // 1 kΩ resistors
+  [['RA', 279, 373], ['RB', 416, 507]].forEach(([n, a, b]) => { resSym(PX(a), PX(b), PY(286), INK); T((PX(a) + PX(b)) / 2, PY(286) + 12.5, '1 KΩ', 7.2, INK, { 'font-weight': 700, 'font-style': 'italic' }); tp(n + 'a', a, 286, 'مقاومة 1 KΩ'); tp(n + 'b', b, 286, 'مقاومة 1 KΩ'); });
+  // diodes (anode left, cathode right)
+  [[255, 136, 212], [299, 136, 212], [351, 136, 212], [399, 141, 216]].forEach(([py, a, b], i) => { L(PX(a), PY(py), PX(b), PY(py), INK, 1.35); diodeMark((PX(a) + PX(b)) / 2, PY(py), 0, INK); tp('D' + (i + 1) + 'a', a, py, 'ثنائي ' + (i + 1) + ': الأنود'); tp('D' + (i + 1) + 'k', b, py, 'ثنائي ' + (i + 1) + ': الكاثود'); });
+  // LEDs with their lamps and light arrows
+  [[1, 281, 22, 95, [82, 257], 'red'], [2, 349, 22, 95, [89, 323], 'green'], [3, 412, 30, 100, [87, 389], 'red']].forEach(([k, py, a, b, lmp, col]) => {
+    L(PX(a), PY(py), PX(b), PY(py), INK, 1.35); diodeMark((PX(a) + PX(b)) / 2, PY(py), 0, INK);
+    const ax = (PX(a) + PX(b)) / 2 - 7;
+    arrowLine(ax, PY(py) - 6, ax + 7, PY(py) - 14, INK); arrowLine(ax + 4, PY(py) - 3, ax + 11, PY(py) - 11, INK);
+    tp('LED' + k + 'a', a, py, 'ثنائي ضوئي ' + k + ': الأنود'); tp('LED' + k + 'k', b, py, 'ثنائي ضوئي ' + k + ': الكاثود');
+    const lampOff = col === 'green' ? '#1f4a2a' : '#5a1a1e', lampOn = col === 'green' ? '#3dff7a' : '#ff3b2f';
+    const lp = C(PX(lmp[0]), PY(lmp[1]), 2.6, lampOff, { stroke: '#333', 'stroke-width': .5 });
+    const x = el('path', { d: `M${PX(lmp[0]) - 3} ${PY(lmp[1]) - 3} l6 6 M${PX(lmp[0]) + 3} ${PY(lmp[1]) - 3} l-6 6`, stroke: '#111', 'stroke-width': 1, visibility: 'hidden' }, G);
+    UPD.push(() => {
+      const I = SIM.led[k] || 0, br = clamp(I / 0.015, 0, 1), burnt = inst.burnt['LED' + k];
+      lp.setAttribute('fill', burnt ? '#2a2a2a' : br > 0.02 ? lampOn : lampOff);
+      lp.setAttribute('filter', !burnt && br > 0.15 ? 'url(#glow)' : ''); lp.setAttribute('opacity', burnt ? 1 : (0.55 + 0.45 * br).toFixed(2));
+      x.setAttribute('visibility', burnt ? 'visible' : 'hidden');
+    });
+  });
+  // phototransistor (NPN, light falls on its base) with the orange sensor dot
+  bjtSym([46, 490], [104, 447], [107, 530], 77, false);
+  arrowLine(PX(37), PY(442), PX(55), PY(462), INK); arrowLine(PX(55), PY(436), PX(73), PY(456), INK);
+  C(PX(92), PY(490), 2, '#d0782a', { stroke: '#7a3c10', 'stroke-width': .4 });
+  tp('PTb', 46, 490, 'ترانزستور ضوئي: القاعدة B'); tp('PTc', 104, 447, 'ترانزستور ضوئي: المجمع C'); tp('PTe', 107, 530, 'ترانزستور ضوئي: الباعث E');
+  // the light shining on it: a small lamp, click to change the light level
+  const LV = [0, 0.3, 0.6, 1], sx = PX(12), sy = PY(452);
+  const lg = el('g', {}, G);
+  el('circle', { cx: sx, cy: sy, r: 8, fill: 'transparent', class: 'hl', stroke: 'transparent' }, lg);
+  const sun = el('circle', { cx: sx, cy: sy, r: 3.6, fill: '#ffd34a', stroke: '#9a7a10', 'stroke-width': .5 }, lg);
+  const rays = el('path', { d: [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `M${sx + Math.cos(a) * 4.8} ${sy + Math.sin(a) * 4.8} l${Math.cos(a) * 2.2} ${Math.sin(a) * 2.2}`; }).join(' '), stroke: '#c99a12', 'stroke-width': .8 }, lg);
+  const lvl = el('text', { x: sx, y: sy + 11, 'font-size': 5.4, 'font-weight': 700, 'text-anchor': 'middle', fill: '#333' }, lg);
+  ctl('light', { kind: 'step', change: dd => { const k = LV.indexOf(inst.light); inst.light = LV[(Math.max(0, k) + dd + LV.length) % LV.length]; }, title: 'الضوء على الترانزستور الضوئي: اضغط لتغيير شدته' }, lg);
+  UPD.push(() => { const L_ = inst.light; sun.setAttribute('fill', L_ ? '#ffd34a' : '#8a8a8a'); sun.setAttribute('opacity', (0.4 + 0.6 * L_).toFixed(2)); rays.setAttribute('opacity', L_ ? (0.3 + 0.7 * L_).toFixed(2) : 0); lvl.textContent = L_ ? Math.round(L_ * 100) + '%' : 'مظلم'; });
+  // rheostats 1 kΩ and 10 kΩ (wiper joined to the left end) with their knobs
+  [[0, 243, 340, 290, '1 KΩ'], [1, 419, 515, 475, '10 KΩ']].forEach(([i, a, b, kx, lab]) => {
+    resSym(PX(a), PX(b), PY(401), INK);
+    const mx = (PX(a) + PX(b)) / 2;
+    P(`M${PX(a) + 6} ${PY(401)} V${PY(401) - 9} H${mx}`, INK, .8); arrowLine(mx, PY(401) - 9, mx, PY(401) - 3.5, INK);
+    T(mx, PY(401) + 12.5, lab, 7.2, INK, { 'font-weight': 700, 'font-style': 'italic' });
+    tp('P' + (i + 1) + 'a', a, 401, 'مقاومة متغيرة ' + lab); tp('P' + (i + 1) + 'b', b, 401, 'مقاومة متغيرة ' + lab);
+    const k = knobGfx(PX(kx), PY(465), 10, i ? '#2c2f35' : '#c9ccd1', i ? '#eee' : '#222');
+    ctl('pot' + i, { kind: 'cont', drag: true, step: 0.02, change: dd => { inst.pot[i] = clamp(inst.pot[i] + dd, 0, 1); }, title: 'مقبض المقاومة المتغيرة ' + lab }, k.g);
+    UPD.push(() => setKnob(k, inst.pot[i]));
+  });
+  // resistor bank and capacitors
+  const rowsR = [57, 107, 157, 205, 255, 302];
+  RES_BANK.forEach(([n, , lab], i) => {
+    const col = i < 6 ? 0 : 1, py = rowsR[i % 6], a = col ? 691 : 560, b = col ? 787 : 650;
+    const c = n === 'R22k' || n === 'R33k' ? '#7a2a1e' : INK;
+    resSym(PX(a), PX(b), PY(py), c); T((PX(a) + PX(b)) / 2, PY(py) + 11.5, lab, 7, c, { 'font-weight': 700, 'font-style': 'italic' });
+    tp(n + 'a', a, py, 'مقاومة ' + lab); tp(n + 'b', b, py, 'مقاومة ' + lab);
+  });
+  const rowsC = [360, 425, 492];
+  CAP_BANK.forEach(([n, , lab], i) => {
+    const col = i < 3 ? 0 : 1, py = rowsC[i % 3], a = col ? 717 : 597, b = col ? 765 : 652;
+    L(PX(a), PY(py), PX(b), PY(py), CAPG, 1.35); const mx = (PX(a) + PX(b)) / 2;
+    R(mx - 3, PY(py) - 7, 6, 14, '#fbfbfa'); L(mx - 2, PY(py) - 6.5, mx - 2, PY(py) + 6.5, CAPG, 2); L(mx + 2, PY(py) - 6.5, mx + 2, PY(py) + 6.5, CAPG, 2);
+    T(mx + 3, PY(py) + 13, lab, 7, INK, { 'font-weight': 700, 'font-style': 'italic' });
+    tp(n + 'a', a, py, 'متسعة ' + lab); tp(n + 'b', b, py, 'متسعة ' + lab);
+  });
+  T(PX(395), PY(538), 'بورد تجارب مختبر اساسيات الالكترونيك', 11, '#d0141c', { 'font-weight': 700, direction: 'rtl' });
+}
+function diodeMark(x, y, ang, col, s = 4.4) {   // triangle pointing along ang (radians), bar at the tip
+  const g = el('g', { transform: `translate(${x} ${y}) rotate(${ang * 180 / Math.PI})` }, G);
+  el('path', { d: `M${-s} ${-s} L${s} 0 L${-s} ${s} Z`, fill: col }, g);
+  el('line', { x1: s, y1: -s, x2: s, y2: s, stroke: col, 'stroke-width': 1.5 }, g);
+}
+function zenerMark(x, y, col, s = 4.4) {
+  const g = el('g', { transform: `translate(${x} ${y})` }, G);
+  el('path', { d: `M${-s} ${-s} L${s} 0 L${-s} ${s} Z`, fill: col }, g);
+  el('path', { d: `M${s + 2.6} ${-s - 2} H${s} V${s} H${s - 2.6}`, stroke: col, 'stroke-width': 1.5, fill: 'none' }, g);
+}
+function resSym(x1, x2, y, col) {
+  const w = 24, mx = (x1 + x2) / 2;
+  let d = `M${x1} ${y} H${mx - w / 2}`; for (let i = 1; i <= 6; i++) d += ` L${mx - w / 2 + i * w / 6 - w / 12} ${y + (i % 2 ? -4 : 4)}`; d += ` L${mx + w / 2} ${y} H${x2}`;
+  P(d, col, 1.35);
+}
+// transistor as drawn on the board: base lead to the bar, diagonal collector and emitter leads that bend to their terminals
+function bjtSym(b, c, e, barPx, pnp) {
+  const X = PX(barPx), Y = PY(b[1]);
+  L(PX(b[0]), Y, X, Y, INK, 1.35); L(X, Y - 11, X, Y + 11, INK, 2.2);
+  const cx = PX(c[0]), ex = PX(e[0]), cy = Y - 10, ey = Y + 10;
+  P(`M${X} ${Y - 4} L${cx} ${cy} V${PY(c[1])}`, INK, 1.35);
+  P(`M${X} ${Y + 4} L${ex} ${ey} V${PY(e[1])}`, INK, 1.35);
+  const ang = Math.atan2(ey - (Y + 4), ex - X);
+  if (pnp) arrowHead(X + 1.2 * Math.cos(ang) + 2.6, Y + 4 + 2.6 * Math.sin(ang) + 0.6, ang + Math.PI, INK, 3);
+  else arrowHead(ex - 0.3, ey - 0.1, ang, INK, 3);
+}
+function jfetSym(gx, gy, dx, dy, sx, sy, barPx, pchan) {
+  const X = PX(barPx), Y = PY(gy), G0 = PX(gx);
+  L(G0, Y, X, Y, BLUE, 1.35); L(X, Y - 11, X, Y + 10, BLUE, 2);
+  P(`M${X} ${Y - 4} H${PX(dx)} V${PY(dy)}`, BLUE, 1.35); P(`M${X} ${Y + 6} H${PX(sx)} V${PY(sy)}`, BLUE, 1.35);
+  const ax = (G0 + X) / 2;
+  if (pchan) arrowHead(ax - 1.5, Y, Math.PI, BLUE, 3); else arrowHead(ax + 4, Y, 0, BLUE, 3);
+}
+
+/* ---- handheld multimeters ---- */
+// dial positions clockwise from the top (Ω first), as printed on the meters
+const DIAL = ['OHM200', 'OHM2k', 'OHM20k', 'OHM200k', 'OHM2M', 'OHM200M', 'DCV200m', 'DCV2', 'DCV20', 'DCV200', 'DCV1000', 'ACV750', 'ACV200', 'ACV20', 'ACV2',
+  'ACA20', 'ACA2', 'ACA200m', 'DCA20', 'DCA2', 'DCA200m', 'DCA20m', 'DCA200u', 'DCA20u', 'CAP200u', 'CAP2u', 'CAP20n', 'HFE', 'DIODE'];
+const DIAL_B = ['OHM200', 'OHM2k', 'OHM20k', 'OHM200k', 'OHM2M', 'OHM20M', 'HFE', 'DCV200m', 'DCV2', 'DCV20', 'DCV200', 'DCV1000', 'ACV750', 'ACV200', 'ACV20', 'ACV2', 'ACV200m',
+  'ACA200m', 'ACA2', 'ACA20', 'DCA20', 'DCA2', 'DCA200m', 'DCA20m', 'HZ20k', 'HZ200k', 'CAP20n', 'CAP2u', 'CAP200u', 'DIODE'];
+const POSLBL = p => ({ OHM200: '200', OHM2k: '2k', OHM20k: '20k', OHM200k: '200k', OHM2M: '2M', OHM20M: '20M', OHM200M: '200M', DCV200m: '200m', DCV2: '2', DCV20: '20', DCV200: '200', DCV1000: '1000',
+  ACV750: '750', ACV200: '200', ACV20: '20', ACV2: '2', ACV200m: '200m', ACA20: '20A', ACA2: '2A', ACA200m: '200m', DCA20: '20A', DCA2: '2A', DCA200m: '200m', DCA20m: '20m', DCA200u: '200µ', DCA20u: '20µ',
+  CAP200u: '200µ', CAP2u: '2µ', CAP20n: '20n', HFE: 'hFE', DIODE: '→|', HZ20k: '20k', HZ200k: '200k' }[p] || p);
+const POSNAME = p => {
+  const m = p.match(/^(OHM|DCV|ACV|DCA|ACA|CAP|HZ|HFE|DIODE)(.*)$/);
+  const kind = { OHM: 'مقاومة Ω', DCV: 'جهد مستمر V⎓', ACV: 'جهد متناوب V~', DCA: 'تيار مستمر A⎓', ACA: 'تيار متناوب A~', CAP: 'سعة F', HZ: 'تردد Hz', HFE: 'hFE', DIODE: 'فحص الثنائي' }[m[1]];
+  return kind + (m[2] ? ' · ' + POSLBL(p) : '');
+};
+function drawDMM(i, x, y) {
+  const w = 106, h = 180, M = inst.dm[i];
+  R(x, y, w, h, '#f5a31b', { rx: 12, stroke: '#b56d00' });
+  R(x + 7, y + 7, w - 14, h - 14, '#2b2e2f', { rx: 7 });
+  T(x + w / 2, y + 16, 'VICTOR', 6, '#ddd', { 'font-weight': 700, 'font-style': 'italic' });
+  R(x + 14, y + 20, w - 28, 36, '#9fae8f', { rx: 2, stroke: '#4a4f45' });
+  const disp = T(x + w - 17, y + 52, '', 20, '#151a12', { class: 'seg', 'text-anchor': 'end' });
+  const unit = T(x + 18, y + 27, '', 6, '#151a12', { 'text-anchor': 'start', 'font-weight': 700 });
+  // POWER / HOLD buttons
+  const bp = btnGfx(x + 14, y + 61, 16, 7, '', '#f5a31b'); T(x + 22, y + 75, 'POWER', 4.2, '#ddd');
+  const bh = btnGfx(x + 76, y + 61, 16, 7, '', '#f5a31b'); T(x + 84, y + 75, 'HOLD', 4.2, '#ddd');
+  ctl('dm' + i + '-pwr', { kind: 'step', change: d => { if (d > 0) M.on = !M.on; }, title: 'POWER' }, bp);
+  ctl('dm' + i + '-hold', { kind: 'step', topo: false, change: d => { if (d > 0) M.hold = !M.hold; }, title: 'HOLD: تثبيت القراءة' }, bh);
+  // rotary dial with its ring of ranges
+  const dx = x + w / 2, dy = y + 112, rr = 22;
+  C(dx, dy, rr + 16, '#24272a', { stroke: '#d8a21a', 'stroke-width': .8, 'stroke-dasharray': '2 2.4' });
+  DIAL.forEach((p, k) => {
+    const a = (k / DIAL.length) * 2 * Math.PI - Math.PI / 2 - 0.5;
+    T(dx + Math.cos(a) * (rr + 11), dy + Math.sin(a) * (rr + 11) + 1.1, POSLBL(p), 3.1 / FONT_K, '#f0f0f0', { 'font-weight': 700 });
+  });
+  const dial = el('g', { class: 'ctl' }, G);
+  el('circle', { cx: dx, cy: dy, r: rr + 1, fill: 'transparent', class: 'hl' }, dial);
+  el('circle', { cx: dx, cy: dy, r: rr, fill: '#16181a', stroke: '#444' }, dial);
+  const ptr = el('rect', { x: dx - 5, y: dy - rr + 2, width: 10, height: rr * 2 - 4, rx: 5, fill: '#2f3337', stroke: '#555' }, dial);
+  const tip = el('line', { x1: dx, y1: dy - rr + 4, x2: dx, y2: dy - rr + 10, stroke: '#fff', 'stroke-width': 1.3 }, dial);
+  ctl('dm' + i + '-dial', { kind: 'step', drag: true, change: d => { const k = DIAL.indexOf(M.pos); M.pos = DIAL[(k + d + DIAL.length) % DIAL.length]; }, title: 'قرص اختيار الكمية والمدى' }, dial);
+  // jacks: 20A, mA, COM, VΩ
+  const jy = y + h - 22;
+  term('DM' + i + 'A20', x + 18, jy, 'red', 'ملتيميتر ' + (i + 1) + ': 20A'); term('DM' + i + 'MA', x + 41, jy, 'red', 'ملتيميتر ' + (i + 1) + ': mA');
+  term('DM' + i + 'COM', x + 65, jy, 'black', 'ملتيميتر ' + (i + 1) + ': COM'); term('DM' + i + 'VO', x + 88, jy, 'red', 'ملتيميتر ' + (i + 1) + ': VΩ');
+  [['20A', 18], ['mA', 41], ['COM', 65], ['VΩ', 88]].forEach(([s, ox]) => T(x + ox, jy + 15, s, 5.5, '#eee', { 'font-weight': 700 }));
+  UPD.push(() => {
+    const k = DIAL.indexOf(M.pos), a = (k / DIAL.length) * 360 - 90 - 0.5 * 180 / Math.PI + 90;
+    ptr.setAttribute('transform', `rotate(${a} ${dx} ${dy})`); tip.setAttribute('transform', `rotate(${a} ${dx} ${dy})`);
+    disp.textContent = M.on ? M.shown : ''; unit.textContent = M.on ? unitOf(M.pos) + (M.hold ? ' H' : '') + (!M.fuse ? ' FUSE' : '') : '';
+  });
+}
+function drawBench(x, y) {
+  const w = 220, h = 96, M = inst.bm;
+  R(x - 6, y - 6, w + 12, h + 12, '#3d332b', { rx: 3 });
+  R(x, y, w, h, '#ece3c3', { rx: 4, stroke: '#a49c79' });
+  R(x + 6, y + 10, 76, 52, '#c9c9b8', { rx: 3 }); R(x + 11, y + 15, 66, 42, '#a3b29b', { stroke: '#555' });
+  const disp = T(x + 72, y + 46, '', 18, '#151a12', { class: 'seg', 'text-anchor': 'end' });
+  const unit = T(x + 15, y + 23, '', 6, '#151a12', { 'text-anchor': 'start', 'font-weight': 700 });
+  R(x + 6, y + 70, 76, 16, '#e2972a', { rx: 2 }); T(x + 44, y + 81, 'VICTOR VC8045-II', 6.4, '#fff', { 'font-weight': 700 });
+  R(x + 90, y + 4, 126, 88, '#e08a2c', { rx: 3 });
+  const bh = btnGfx(x + 96, y + 9, 16, 6, '', '#ece3c3'); T(x + 104, y + 21, 'HOLD', 4, '#222');
+  ctl('bm-hold', { kind: 'step', topo: false, change: d => { if (d > 0) M.hold = !M.hold; }, title: 'HOLD' }, bh);
+  const bp = btnGfx(x + 96, y + 26, 16, 6, '', '#ece3c3'); T(x + 104, y + 38, 'POWER', 4, '#222');
+  ctl('bm-pwr', { kind: 'step', change: d => { if (d > 0) M.on = !M.on; }, title: 'POWER' }, bp);
+  const dx = x + 160, dy = y + 40, rr = 18;
+  // a small gap between the V~ and A~ groups, as on the meter
+  const gapAt = DIAL_B.indexOf('ACA200m'), angB = k => ((k + (k >= gapAt ? 0.8 : 0)) / (DIAL_B.length + 0.8)) * 2 * Math.PI;
+  DIAL_B.forEach((p, k) => { const a = angB(k) - Math.PI / 2 - 0.4; T(dx + Math.cos(a) * (rr + 10), dy + Math.sin(a) * (rr + 10) + 1, POSLBL(p), 2.8 / FONT_K, '#1a1a1a', { 'font-weight': 700 }); });
+  const dial = el('g', { class: 'ctl' }, G);
+  el('circle', { cx: dx, cy: dy, r: rr + 1, fill: 'transparent', class: 'hl' }, dial);
+  el('circle', { cx: dx, cy: dy, r: rr, fill: '#e9e3cf', stroke: '#8d866f' }, dial);
+  const bar = el('rect', { x: dx - 4, y: dy - rr + 3, width: 8, height: rr * 2 - 6, rx: 4, fill: '#d8d1b9', stroke: '#8d866f' }, dial);
+  ctl('bm-dial', { kind: 'step', drag: true, change: d => { const k = DIAL_B.indexOf(M.pos); M.pos = DIAL_B[(k + d + DIAL_B.length) % DIAL_B.length]; }, title: 'قرص اختيار الكمية والمدى' }, dial);
+  const jy = y + 78;
+  term('BMA20', x + 110, jy, 'red', 'الملتيميتر المكتبي: 20A'); term('BMMA', x + 136, jy, 'red', 'الملتيميتر المكتبي: mA');
+  term('BMCOM', x + 162, jy, 'gray', 'الملتيميتر المكتبي: COM'); term('BMVO', x + 188, jy, 'red', 'الملتيميتر المكتبي: VΩHz');
+  [['20A', 110], ['mA', 136], ['COM', 162], ['VΩHz', 188]].forEach(([s, ox]) => T(x + ox, jy + 13, s, 5, '#222', { 'font-weight': 700 }));
+  UPD.push(() => {
+    const k = DIAL_B.indexOf(M.pos), a = angB(k) * 180 / Math.PI - 0.4 * 180 / Math.PI;
+    bar.setAttribute('transform', `rotate(${a} ${dx} ${dy})`);
+    disp.textContent = M.on ? M.shown : ''; unit.textContent = M.on ? unitOf(M.pos) + (M.hold ? ' H' : '') + (!M.fuse ? ' FUSE' : '') : '';
+  });
+}
+const unitOf = p => /^DCV/.test(p) ? (p === 'DCV200m' ? 'DC mV' : 'DC V') : /^ACV/.test(p) ? (p === 'ACV200m' ? 'AC mV' : 'AC V') : /^DCA/.test(p) ? 'DC ' + ({ DCA20u: 'µA', DCA200u: 'µA', DCA20m: 'mA', DCA200m: 'mA' }[p] || 'A')
+  : /^ACA/.test(p) ? 'AC ' + (p === 'ACA200m' ? 'mA' : 'A') : /^OHM/.test(p) ? (/k$/.test(p) ? 'kΩ' : /M$/.test(p) ? 'MΩ' : 'Ω') : /^CAP/.test(p) ? ({ CAP20n: 'nF', CAP2u: 'µF', CAP200u: 'µF' }[p])
+  : /^HZ/.test(p) ? 'kHz' : p === 'DIODE' ? 'V →|' : 'hFE';
+
+/* ---- DC power supplies ZAOXIN PXN-1502A ---- */
+function drawPS(i, x, y) {
+  const w = 140, h = 140, S = inst.ps[i];
+  R(x - 6, y - 6, w + 12, h + 12, '#3d332b', { rx: 3 });
+  R(x, y, w, h, '#ebe4cc', { rx: 4, stroke: '#a49c79' });
+  const meter = (my, max, lab, step) => {
+    R(x + 6, my, 64, 40, '#f4f4ef', { stroke: '#999' });
+    const cx = x + 38, cy = my + 38;
+    for (let k = 0; k <= 10; k++) { const a = (-50 + k * 10) * Math.PI / 180; L(cx + Math.sin(a) * 26, cy - Math.cos(a) * 26, cx + Math.sin(a) * (k % 2 ? 23 : 21), cy - Math.cos(a) * (k % 2 ? 23 : 21), '#222', .6); }
+    [0, 0.5, 1].forEach(f => { const a = (-50 + f * 100) * Math.PI / 180; T(cx + Math.sin(a) * 31, cy - Math.cos(a) * 31 + 2, String(+(max * f).toFixed(1)), 5, '#222'); });
+    T(cx, cy - 10, lab, 8, '#222', { 'font-weight': 700 });
+    const n = L(cx, cy, cx, cy - 24, '#e04a1a', .9);
+    return v => { const a = (-50 + clamp(v / max, 0, 1.05) * 100) * Math.PI / 180; n.setAttribute('x2', cx + Math.sin(a) * 24); n.setAttribute('y2', cy - Math.cos(a) * 24); };
+  };
+  const mv = meter(y + 6, 15, 'V'), ma = meter(y + 50, 2, 'A');
+  T(x + 104, y + 15, 'ZAOXIN', 8, '#222', { 'font-weight': 700 }); T(x + 104, y + 25, 'PXN-1502A', 5.5);
+  T(x + 104, y + 33, 'REGULATED DC', 4.6); T(x + 104, y + 39, 'POWER SUPPLY', 4.6);
+  const kv = knobGfx(x + 104, y + 60, 9, '#ecebe4');
+  T(x + 104, y + 78, 'VOLTAGE', 4.8);
+  ctl('ps' + i + '-v', { kind: 'cont', drag: true, step: 0.02, change: d => { S.v = clamp(Math.round((S.v + d * 15) * 100) / 100, 0, 15); }, title: 'VOLTAGE: جهد المجهز 0–15 V' }, kv.g);
+  const sw = el('g', {}, G);
+  el('rect', { x: x + 97, y: y + 102, width: 14, height: 18, rx: 1.5, fill: '#222', class: 'hl' }, sw);
+  const rocker = el('rect', { x: x + 99, y: y + 104, width: 10, height: 14, rx: 1, fill: '#e3261d' }, sw);
+  T(x + 104, y + 98, 'R.POWER', 4.4);
+  ctl('ps' + i + '-on', { kind: 'step', change: d => { if (d > 0) S.on = !S.on; }, title: 'مفتاح تشغيل المجهز' }, sw);
+  const led = C(x + 104, y + 89, 1.8, '#3a2b2b');
+  R(x + 8, y + 104, 70, 30, '#ece6d2', { stroke: '#888', 'stroke-width': .5 });
+  T(x + 20, y + 112, '−', 7); T(x + 43, y + 112, 'GND', 4.4); T(x + 66, y + 112, '+', 7);
+  term('PS' + i + 'n', x + 20, y + 124, 'black', 'المجهز ' + (i + 1) + ': −'); term('PS' + i + 'g', x + 43, y + 124, 'gray', 'المجهز ' + (i + 1) + ': GND (أرضي)'); term('PS' + i + 'p', x + 66, y + 124, 'red', 'المجهز ' + (i + 1) + ': +');
+  UPD.push(() => {
+    setKnob(kv, S.v / 15);
+    rocker.setAttribute('fill', S.on ? '#ff3d2e' : '#9b1a14'); rocker.setAttribute('y', S.on ? y + 104 : y + 106); rocker.setAttribute('height', S.on ? 14 : 12);
+    led.setAttribute('fill', S.on ? '#58ff6a' : '#3a2b2b');
+    mv(S.on ? SIM.psV[i] : 0); ma(S.on ? SIM.psI[i] : 0);
+  });
+}
+
+/* ---- oscilloscope Ahl Al-Kawther AOS-2020CH ---- */
+const VDIV = [5e-3, 1e-2, 2e-2, 5e-2, 0.1, 0.2, 0.5, 1, 2, 5];
+const TDIV = ['XY', 0.5, 0.2, 0.1, 50e-3, 20e-3, 10e-3, 5e-3, 2e-3, 1e-3, 0.5e-3, 0.2e-3, 0.1e-3, 50e-6, 20e-6, 10e-6, 5e-6, 2e-6, 1e-6, 0.5e-6, 0.2e-6];
+const fmtV = v => v >= 1 ? v + ' V' : (v * 1000) + ' mV';
+const fmtT = t => t === 'XY' ? 'X-Y' : t >= 1e-3 ? (t * 1000) + ' ms' : t >= 1e-6 ? +(t * 1e6).toFixed(1) + ' µs' : t + ' s';
+let scopeScreen = null;
+function drawScope(x, y) {
+  const w = 296, h = 140, S = inst.sc;
+  R(x - 6, y - 6, w + 12, h + 12, '#4a3c30', { rx: 3 });
+  R(x, y, w, h, '#e6e8e2', { rx: 5, stroke: '#9a9d95' });
+  T(x + 10, y + 9, 'Ahl Al-Kawther  OSCILLOSCOPE AOS-2020CH  20MHz', 4.6, '#1b4f9a', { 'text-anchor': 'start' });
+  R(x + 6, y + 13, 102, 86, '#cfd2cb', { rx: 6 });
+  const sx = x + 11, sy = y + 18, sw = 92, sh = 74;
+  R(sx, sy, sw, sh, '#0d1a12', { rx: 3 });
+  for (let i = 1; i < 10; i++) L(sx + i * sw / 10, sy, sx + i * sw / 10, sy + sh, '#2c4a36', .35);
+  for (let j = 1; j < 8; j++) L(sx, sy + j * sh / 8, sx + sw, sy + j * sh / 8, '#2c4a36', .35);
+  L(sx + sw / 2, sy, sx + sw / 2, sy + sh, '#3c6a4c', .5); L(sx, sy + sh / 2, sx + sw, sy + sh / 2, '#3c6a4c', .5);
+  const tr1 = el('path', { d: '', stroke: '#7dff9c', 'stroke-width': .9, fill: 'none', filter: 'url(#glow)' }, G);
+  const tr2 = el('path', { d: '', stroke: '#7dff9c', 'stroke-width': .9, fill: 'none', filter: 'url(#glow)', opacity: .85 }, G);
+  scopeScreen = { sx, sy, sw, sh, tr1, tr2 };
+  // power, inten, focus
+  const bpw = btnGfx(x + 92, y + 108, 12, 7, '', '#ddd'); T(x + 98, y + 122, 'POWER', 4, '#222');
+  ctl('sc-pwr', { kind: 'step', topo: false, change: d => { if (d > 0) S.on = !S.on; }, title: 'POWER' }, bpw);
+  const pled = C(x + 84, y + 111, 1.4, '#2a3a2a');
+  knobGfx(x + 22, y + 116, 5, '#ddd'); knobGfx(x + 56, y + 116, 5, '#ddd'); T(x + 22, y + 128, 'INTEN', 3.6); T(x + 56, y + 128, 'FOCUS', 3.6);
+  // inputs: CH1 (banana pair as on the board) and CH2
+  T(x + 122, y + 116, 'CH1 X', 4.6, '#1b4f9a', { 'font-weight': 700 });
+  term('SC1p', x + 116, y + 128, 'red', 'راسم الإشارة: CH1'); term('SC1g', x + 130, y + 128, 'black', 'راسم الإشارة: أرضي CH1');
+  T(x + 280, y + 116, 'CH2 Y', 4.6, '#1b4f9a', { 'font-weight': 700 });
+  term('SC2p', x + 274, y + 128, 'red', 'راسم الإشارة: CH2'); term('SC2g', x + 288, y + 128, 'black', 'راسم الإشارة: أرضي CH2');
+  // control panel
+  R(x + 112, y + 13, 180, 92, '#c9d4dc', { rx: 3 });
+  T(x + 168, y + 20, 'HORIZONTAL', 4.4, '#333', { 'font-weight': 700 }); T(x + 262, y + 20, 'TRIGGER', 4.4, '#333', { 'font-weight': 700 }); T(x + 202, y + 62, 'VERTICAL', 4.4, '#333', { 'font-weight': 700 });
+  // TIME/DIV
+  const kt = knobGfx(x + 196, y + 38, 12, '#ece8d6');
+  T(x + 196, y + 24, 'TIME/DIV', 4); const tLab = T(x + 196, y + 56, '', 4.4, '#1b4f9a', { 'font-weight': 700 });
+  ctl('sc-t', { kind: 'step', drag: true, topo: false, change: d => { S.t = clamp(S.t + d, 0, TDIV.length - 1); }, title: 'TIME/DIV (أقصى اليسار: X-Y)' }, kt.g);
+  const khp = knobGfx(x + 130, y + 38, 6, '#eee'); T(x + 130, y + 29, '◀POSITION▶', 3.4);
+  ctl('sc-ph', { kind: 'cont', drag: true, topo: false, step: 0.04, change: d => { S.ph = clamp(S.ph + d * 2, -1, 1); }, title: 'الإزاحة الأفقية' }, khp.g);
+  knobGfx(x + 160, y + 38, 5, '#eee'); T(x + 160, y + 29, 'SWP.VAR', 3.4);
+  // trigger
+  const klv = knobGfx(x + 232, y + 42, 6, '#eee'); T(x + 232, y + 33, 'LEVEL', 3.6);
+  ctl('sc-lvl', { kind: 'cont', drag: true, topo: false, step: 0.04, change: d => { S.lvl = clamp(S.lvl + d * 2, -1, 1); }, title: 'مستوى القدح' }, klv.g);
+  const slid = (id, bx, by, opts, key, title) => {
+    const g = el('g', {}, G); el('rect', { x: bx - 3, y: by, width: 6, height: 22, rx: 1, fill: '#333', class: 'hl' }, g);
+    const k = el('rect', { x: bx - 4, y: by, width: 8, height: 5, rx: 1, fill: '#eee', stroke: '#777', 'stroke-width': .4 }, g);
+    opts.forEach((o, j) => T(bx + 6, by + 3 + j * 22 / Math.max(1, opts.length - 1) * (opts.length > 1 ? (opts.length - 1) / opts.length : 0) + 1, o, 3.2, '#222', { 'text-anchor': 'start' }));
+    ctl(id, { kind: 'step', topo: false, change: d => { const j = opts.indexOf(S[key]); S[key] = opts[(j + d + opts.length) % opts.length]; }, title }, g);
+    UPD.push(() => k.setAttribute('y', by + opts.indexOf(S[key]) * (17 / Math.max(1, opts.length - 1))));
+  };
+  slid('sc-tm', x + 252, y + 26, ['AUTO', 'NORM'], 'tmode', 'وضع القدح'); slid('sc-src', x + 272, y + 26, ['CH1', 'CH2', 'LINE', 'EXT'], 'src', 'مصدر القدح');
+  // vertical: CH1 / CH2 volts/div, position, coupling; mode, INV
+  const kv1 = knobGfx(x + 130, y + 80, 9, '#ece8d6'), kv2 = knobGfx(x + 270, y + 80, 9, '#ece8d6');
+  T(x + 130, y + 67, 'VOLTS/DIV', 3.6); T(x + 270, y + 67, 'VOLTS/DIV', 3.6);
+  const v1Lab = T(x + 130, y + 99, '', 4.2, '#1b4f9a', { 'font-weight': 700 }), v2Lab = T(x + 270, y + 99, '', 4.2, '#1b4f9a', { 'font-weight': 700 });
+  ctl('sc-v1', { kind: 'step', drag: true, topo: false, change: d => { S.v1 = clamp(S.v1 - d, 0, VDIV.length - 1); }, title: 'VOLTS/DIV للقناة الأولى' }, kv1.g);
+  ctl('sc-v2', { kind: 'step', drag: true, topo: false, change: d => { S.v2 = clamp(S.v2 - d, 0, VDIV.length - 1); }, title: 'VOLTS/DIV للقناة الثانية' }, kv2.g);
+  const kp1 = knobGfx(x + 156, y + 76, 5, '#eee'), kp2 = knobGfx(x + 244, y + 76, 5, '#eee'); T(x + 156, y + 69, '▲POS', 3.4); T(x + 244, y + 69, 'POS▲', 3.4);
+  ctl('sc-p1', { kind: 'cont', drag: true, topo: false, step: 0.04, change: d => { S.p1 = clamp(S.p1 + d * 2, -1, 1); }, title: 'إزاحة القناة الأولى' }, kp1.g);
+  ctl('sc-p2', { kind: 'cont', drag: true, topo: false, step: 0.04, change: d => { S.p2 = clamp(S.p2 + d * 2, -1, 1); }, title: 'إزاحة القناة الثانية' }, kp2.g);
+  slid('sc-c1', x + 146, y + 84, ['AC', 'GND', 'DC'], 'c1', 'ربط القناة الأولى AC/GND/DC'); slid('sc-c2', x + 232, y + 84, ['AC', 'GND', 'DC'], 'c2', 'ربط القناة الثانية AC/GND/DC');
+  slid('sc-mode', x + 196, y + 72, ['CH1', 'CH2', 'DUAL', 'ADD'], 'mode', 'MODE: القناة المعروضة');
+  const binv = btnGfx(x + 213, y + 70, 8, 6, '', '#eee'); T(x + 217, y + 68, 'CH2 INV', 3.2);
+  ctl('sc-inv', { kind: 'step', topo: false, change: d => { if (d > 0) S.inv = !S.inv; }, title: 'عكس القناة الثانية' }, binv);
+  UPD.push(() => {
+    setKnob(kt, S.t / (TDIV.length - 1)); setKnob(kv1, 1 - S.v1 / (VDIV.length - 1)); setKnob(kv2, 1 - S.v2 / (VDIV.length - 1));
+    setKnob(khp, (S.ph + 1) / 2); setKnob(klv, (S.lvl + 1) / 2); setKnob(kp1, (S.p1 + 1) / 2); setKnob(kp2, (S.p2 + 1) / 2);
+    tLab.textContent = fmtT(TDIV[S.t]); v1Lab.textContent = fmtV(VDIV[S.v1]); v2Lab.textContent = fmtV(VDIV[S.v2]);
+    binv.firstChild.setAttribute('fill', S.inv ? '#d6c48a' : '#eee'); pled.setAttribute('fill', S.on ? '#5dff6a' : '#2a3a2a');
+  });
+}
+
+/* ---- board switch and lamp (feeds the transformer) ---- */
+function drawMains(x, y) {
+  const lamp = C(x, y, 9, '#7a1414', { stroke: '#222', 'stroke-width': 1.5 });
+  T(x, y + 24, 'C10', 9, '#222', { 'font-style': 'italic' });
+  const g = el('g', {}, G);
+  el('rect', { x: x - 13, y: y + 72, width: 26, height: 38, rx: 5, fill: '#f0a020', stroke: '#8a5a10', class: 'hl' }, g);
+  const rk = el('rect', { x: x - 7, y: y + 80, width: 14, height: 22, rx: 3, fill: '#e0860f', stroke: '#8a5a10' }, g);
+  T(x, y + 124, 'مفتاح البورد (المحولة)', 6.5, '#333', { direction: 'rtl' });
+  ctl('mains', { kind: 'step', change: d => { if (d > 0) inst.mains = !inst.mains; }, title: 'مفتاح البورد: يشغّل المحولة 220 V' }, g);
+  UPD.push(() => {
+    lamp.setAttribute('fill', inst.mains ? '#ff2a1a' : '#7a1414'); lamp.setAttribute('filter', inst.mains ? 'url(#glow)' : '');
+    rk.setAttribute('y', inst.mains ? y + 78 : y + 84); rk.setAttribute('fill', inst.mains ? '#ffb02e' : '#d07a0c');
+  });
+}
+
+/* ================= circuit simulator (time domain, nodal analysis + Newton) ================= */
+const VT = 0.02585, GMIN = 1e-12, GLEAK = 1e-10;
+const SIM = { t: 0, psV: [0, 0], psI: [0, 0], led: {}, alerts: [] };
+let NET = null;
+function invalidate() { NET = null; }
+const EARTH = ['FGg', 'SC1g', 'SC2g', 'PS0g', 'PS1g'];
+// device models
+const DEV = {
+  si: { Is: 2.5e-9, n: 1.75 },                       // 1N400x
+  led: { red: { Is: 8e-18, n: 2 }, green: { Is: 2.5e-20, n: 2 } },
+  zener: [5.1, 9.1],                                  // zener voltages
+  npn: { Is: 1e-14, bf: 160, br: 3 },
+  jfet: { Idss: 8e-3, Vp: -3, lam: 0.01 },
+};
+function buildNet() {
+  const parent = {}; for (const id in TERMS) parent[id] = id;
+  const find = a => { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; };
+  const join = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[ra] = rb; };
+  LINKS.forEach(([a, b]) => join(a, b)); for (let i = 1; i < EARTH.length; i++) join(EARTH[0], EARTH[i]);
+  state.wires.forEach(w => join(w.a, w.b));
+  const earth = find(EARTH[0]);
+  const wired = new Set(); state.wires.forEach(w => { wired.add(find(w.a)); wired.add(find(w.b)); });
+  const live = id => wired.has(find(id));
+  const idx = {}; let n = 0;
+  const node = id => { const r = find(id); if (r === earth) return -1; if (!(r in idx)) idx[r] = n++; return idx[r]; };
+  const els = [], nl = [], probes = {};
+  const add = e => { els.push(e); return e; };
+  const R_ = (a, b, r, key) => add({ t: 'R', a: node(a), b: node(b), g: 1 / r, key });
+  const D_ = (a, k, p, key, extra = {}) => { const e = Object.assign({ t: 'D', a: node(a), k: node(k), Is: p.Is, nvt: p.n * VT, vz: p.vz || 0, key, vj: 0 }, extra); nl.push(add(e)); return e; };
+  const two = (a, b) => live(a) && live(b);
+  // ---- panel parts
+  const sec = inst.mains;
+  if (sec && (live('TR1') || live('TR2'))) {
+    const vpk = 6 * Math.SQRT2;
+    add({ t: 'V', a: node('TR1'), b: node('TR0'), g: 1 / 0.4, f: t => vpk * Math.sin(2 * Math.PI * 50 * t), key: 'trA' });
+    add({ t: 'V', a: node('TR0'), b: node('TR2'), g: 1 / 0.4, f: t => vpk * Math.sin(2 * Math.PI * 50 * t), key: 'trB' });
+  }
+  if (['BRp', 'BRa', 'BRb', 'BRn'].filter(live).length >= 2) {
+    D_('BRa', 'BRp', DEV.si, 'br1'); D_('BRb', 'BRp', DEV.si, 'br2'); D_('BRn', 'BRa', DEV.si, 'br3'); D_('BRn', 'BRb', DEV.si, 'br4');
+  }
+  [1, 2].forEach(k => { if (two('Z' + k + 'a', 'Z' + k + 'k')) D_('Z' + k + 'a', 'Z' + k + 'k', { Is: 1e-12, n: 1.2, vz: DEV.zener[k - 1] }, 'z' + k); });
+  [1, 2, 3, 4].forEach(k => { if (two('D' + k + 'a', 'D' + k + 'k')) D_('D' + k + 'a', 'D' + k + 'k', DEV.si, 'd' + k); });
+  [[1, 'red'], [2, 'green'], [3, 'red']].forEach(([k, c]) => { if (two('LED' + k + 'a', 'LED' + k + 'k') && !inst.burnt['LED' + k]) probes['led' + k] = D_('LED' + k + 'a', 'LED' + k + 'k', DEV.led[c], 'led' + k); });
+  const bjt = (c, b, e, pol, key, iph = 0) => { const q = { t: 'Q', c: node(c), b: node(b), e: node(e), pol, Is: DEV.npn.Is, bf: DEV.npn.bf, br: DEV.npn.br, key, vbe: 0, vbc: 0, iph }; nl.push(add(q)); return q; };
+  if (['Q1b', 'Q1c', 'Q1e'].filter(live).length >= 2) bjt('Q1c', 'Q1b', 'Q1e', -1, 'q1');   // PNP
+  if (['Q2b', 'Q2c', 'Q2e'].filter(live).length >= 2) bjt('Q2c', 'Q2b', 'Q2e', 1, 'q2');    // NPN
+  if (two('PTc', 'PTe')) bjt('PTc', 'PTb', 'PTe', 1, 'pt', 2e-5 * inst.light);
+  const jf = (d, g, s, pol, key) => {
+    if ([d, g, s].filter(live).length < 2) return;
+    const j = { t: 'J', d: node(d), g: node(g), s: node(s), pol, key, Idss: DEV.jfet.Idss, Vp: DEV.jfet.Vp, lam: DEV.jfet.lam }; nl.push(add(j));
+    if (pol > 0) { D_(g, s, { Is: 1e-14, n: 1 }, key + 'gs'); D_(g, d, { Is: 1e-14, n: 1 }, key + 'gd'); }
+    else { D_(s, g, { Is: 1e-14, n: 1 }, key + 'gs'); D_(d, g, { Is: 1e-14, n: 1 }, key + 'gd'); }
+  };
+  jf('J1d', 'J1g', 'J1s', -1, 'j1'); jf('J2d', 'J2g', 'J2s', 1, 'j2');   // left P-channel, right N-channel
+  [['RA', 1e3], ['RB', 1e3]].forEach(([n_, r]) => { if (two(n_ + 'a', n_ + 'b')) R_(n_ + 'a', n_ + 'b', r); });
+  RES_BANK.forEach(([n_, r]) => { if (two(n_ + 'a', n_ + 'b')) R_(n_ + 'a', n_ + 'b', r); });
+  [[1, 1e3], [2, 1e4]].forEach(([k, r]) => { if (two('P' + k + 'a', 'P' + k + 'b')) R_('P' + k + 'a', 'P' + k + 'b', Math.max(r * inst.pot[k - 1], 2)); });
+  CAP_BANK.forEach(([n_, c]) => { if (two(n_ + 'a', n_ + 'b')) add({ t: 'C', a: node(n_ + 'a'), b: node(n_ + 'b'), C: c, key: n_ }); });
+  // ---- instruments
+  inst.ps.forEach((S, i) => {
+    if (!S.on || !two('PS' + i + 'p', 'PS' + i + 'n')) { probes['ps' + i] = null; return; }
+    probes['ps' + i] = add({ t: 'V', a: node('PS' + i + 'p'), b: node('PS' + i + 'n'), g: 1 / 0.02, f: () => S.v, ilim: 2, cc: false, key: 'ps' + i });
+  });
+  if (inst.fg.run && live('FGo')) {
+    const F = fgFreq(), A = fgVpp() / 2, wv = inst.fg.wave, du = inst.fg.duty;
+    add({ t: 'V', a: node('FGo'), b: -1, g: 1 / 50, key: 'fg', f: t => { const ph = (t * F) % 1; return A * (wv === 0 ? Math.sin(2 * Math.PI * ph) : wv === 1 ? (ph < du ? 1 : -1) : (ph < 0.5 ? 4 * ph - 1 : 3 - 4 * ph)); } });
+  }
+  const meters = [...inst.dm.map((M, i) => [M, 'DM' + i]), [inst.bm, 'BM']];
+  meters.forEach(([M, p]) => {
+    const vo = live(p + 'VO'), ma = live(p + 'MA'), a20 = live(p + 'A20'), com = live(p + 'COM');
+    if (!com) return;
+    if (vo) {
+      R_(p + 'VO', p + 'COM', 1e7);
+      if (M.on && /^(OHM|DIODE)/.test(M.pos)) {
+        const it = { OHM200: 1e-3, OHM2k: 1e-3, OHM20k: 1e-4, OHM200k: 1e-5, OHM2M: 1e-6, OHM20M: 1e-7, OHM200M: 1e-8, DIODE: 1e-3 }[M.pos], voc = M.pos === 'DIODE' ? 3 : 1.5;
+        add({ t: 'I', a: node(p + 'VO'), b: node(p + 'COM'), i: it, key: p + 'ohm' }); R_(p + 'VO', p + 'COM', voc / it);
+        probes[p + 'ohm'] = { it, rp: voc / it, voc };
+      }
+    }
+    if (ma && M.fuse) R_(p + 'MA', p + 'COM', 1);
+    if (a20) R_(p + 'A20', p + 'COM', 0.01);
+  });
+  ['SC1p', 'SC2p'].forEach(t => { if (live(t)) R_(t, 'SC1g', 1e6); });
+  // probes: voltages relative to earth (node -1)
+  const nd = id => live(id) || find(id) === earth ? node(id) : null;
+  const P_ = {};
+  meters.forEach(([, p]) => { P_[p] = [nd(p + 'VO'), nd(p + 'MA'), nd(p + 'A20'), nd(p + 'COM')]; });
+  P_.sc = [live('SC1p') ? nd('SC1p') : null, live('SC2p') ? nd('SC2p') : null];
+  // capacitance seen directly between each meter's VΩ and COM (capacitance range)
+  const capBetween = p => { const a = find(p + 'VO'), b = find(p + 'COM'); let c = 0; CAP_BANK.forEach(([n_, cv]) => { const x = find(n_ + 'a'), y = find(n_ + 'b'); if ((x === a && y === b) || (x === b && y === a)) c += cv; }); return c; };
+  const caps = {}; meters.forEach(([, p]) => caps[p] = capBetween(p));
+  // hFE: transistor socket not on the panel → reads 0
+  return { n, els, nl, probes, P: P_, caps, idx, find, earth, usesMains: !!els.find(e => e.key === 'trA'), usesFG: !!els.find(e => e.key === 'fg') };
+}
+
+// dense linear solve (Gaussian elimination with partial pivoting); A is overwritten
+function solveDense(A, b, n) {
+  for (let c = 0; c < n; c++) {
+    let p = c, m = Math.abs(A[c * n + c]);
+    for (let r = c + 1; r < n; r++) { const v = Math.abs(A[r * n + c]); if (v > m) { m = v; p = r; } }
+    if (m < 1e-30) { A[c * n + c] = 1e-12; continue; }
+    if (p !== c) { for (let k = 0; k < n; k++) { const t = A[c * n + k]; A[c * n + k] = A[p * n + k]; A[p * n + k] = t; } const t = b[c]; b[c] = b[p]; b[p] = t; }
+    const piv = A[c * n + c];
+    for (let r = c + 1; r < n; r++) {
+      const f = A[r * n + c] / piv; if (!f) continue;
+      for (let k = c; k < n; k++) A[r * n + k] -= f * A[c * n + k];
+      b[r] -= f * b[c];
+    }
+  }
+  const x = new Float64Array(n);
+  for (let r = n - 1; r >= 0; r--) { let s = b[r]; for (let k = r + 1; k < n; k++) s -= A[r * n + k] * x[k]; x[r] = s / A[r * n + r]; }
+  return x;
+}
+const EXPMAX = 40, E40 = Math.exp(EXPMAX);
+const expL = x => x < EXPMAX ? [Math.exp(x), Math.exp(x)] : [E40 * (1 + x - EXPMAX), E40];
+const pnjlim = (v, vold, nvt, Is) => {
+  const vcrit = nvt * Math.log(nvt / (Math.SQRT2 * Is));
+  if (v > vcrit && Math.abs(v - vold) > 2 * nvt) { if (vold > 0) { const arg = 1 + (v - vold) / nvt; v = arg > 0 ? vold + nvt * Math.log(arg) : vcrit; } else v = nvt * Math.log(Math.max(v / nvt, 1e-30)); }
+  return v;
+};
+function diodeIV(v, e) {
+  const [ex, dex] = expL(v / e.nvt);
+  let I = e.Is * (ex - 1), g = e.Is * dex / e.nvt;
+  if (e.vz) { const [ey, dey] = expL((-v - (e.vz - 0.55)) / VT); I -= 1e-12 * ey; g += 1e-12 * dey / VT; }
+  return [I, g + GMIN];
+}
+function jfetI(vgs, vds, j) {   // N-channel equations; reversed drain/source handled by symmetry
+  let s = 1; if (vds < 0) { s = -1; vgs -= vds; vds = -vds; }
+  const vov = vgs - j.Vp; if (vov <= 0) return 0;
+  const k = j.Idss / (j.Vp * j.Vp);
+  return s * (vds < vov ? k * (2 * vov * vds - vds * vds) : k * vov * vov) * (1 + j.lam * vds);
+}
+// one time step; x holds node voltages (updated in place)
+function stepNet(net, x, t, dt) {
+  const n = net.n; if (!n) return;
+  const A = new Float64Array(n * n), b = new Float64Array(n);
+  const sA = (i, j, g) => { if (i >= 0 && j >= 0) A[i * n + j] += g; };
+  const stampG = (a, c, g) => { sA(a, a, g); sA(c, c, g); sA(a, c, -g); sA(c, a, -g); };
+  const inj = (i, v) => { if (i >= 0) b[i] += v; };
+  const base = new Float64Array(n * n), bb = new Float64Array(n);
+  for (let i = 0; i < n; i++) A[i * n + i] += GLEAK;
+  for (const e of net.els) {
+    if (e.t === 'R') stampG(e.a, e.b, e.g);
+    else if (e.t === 'C') { const g = e.C / dt; stampG(e.a, e.b, g); const vp = e.v || 0; inj(e.a, g * vp); inj(e.b, -g * vp); }
+    else if (e.t === 'V') {
+      if (e.cc) { inj(e.a, e.ilim); inj(e.b, -e.ilim); stampG(e.a, e.b, 1e-6); }
+      else { const v = e.f(t); stampG(e.a, e.b, e.g); inj(e.a, v * e.g); inj(e.b, -v * e.g); }
+    } else if (e.t === 'I') { inj(e.a, e.i); inj(e.b, -e.i); }
+  }
+  base.set(A); bb.set(b);
+  const V = i => i >= 0 ? x[i] : 0;
+  let xn = x;
+  const iters = net.nl.length ? 40 : 1;
+  for (let it = 0; it < iters; it++) {
+    if (it) { A.set(base); b.set(bb); }
+    let limited = false;   // a junction voltage was held back: not converged yet
+    for (const e of net.nl) {
+      if (e.t === 'D') {
+        const vr = V(e.a) - V(e.k), v = pnjlim(vr, e.vj, e.nvt, e.Is); e.vj = v; if (Math.abs(v - vr) > 1e-6) limited = true;
+        const [I, g] = diodeIV(v, e), ieq = I - g * v;
+        stampG(e.a, e.k, g); inj(e.a, -ieq); inj(e.k, ieq);
+      } else if (e.t === 'Q') {
+        const p = e.pol;
+        let vbe = p * (V(e.b) - V(e.e)), vbc = p * (V(e.b) - V(e.c));
+        const vbe0 = vbe, vbc0 = vbc;
+        vbe = pnjlim(vbe, e.vbe, VT, e.Is); vbc = pnjlim(vbc, e.vbc, VT, e.Is); e.vbe = vbe; e.vbc = vbc;
+        if (Math.abs(vbe - vbe0) > 1e-6 || Math.abs(vbc - vbc0) > 1e-6) limited = true;
+        const [ef, def] = expL(vbe / VT), [er, der] = expL(vbc / VT);
+        const If = e.Is * (ef - 1), Ir = e.Is * (er - 1), gf = e.Is * def / VT + GMIN, gr = e.Is * der / VT + GMIN;
+        // device currents (into device) in junction coordinates
+        const Ic = If - Ir - Ir / e.br + e.iph, Ib = If / e.bf + Ir / e.br - e.iph;
+        const J = [[gf, -gr * (1 + 1 / e.br)], [gf / e.bf, gr / e.br]];   // d[Ic,Ib]/d[vbe,vbc]
+        const rows = [[e.c, Ic, J[0]], [e.b, Ib, J[1]], [e.e, -(Ic + Ib), [-(J[0][0] + J[1][0]), -(J[0][1] + J[1][1])]]];
+        for (const [k, I0, [ga, gb]] of rows) {
+          if (k < 0) continue;
+          sA(k, e.b, ga + gb); sA(k, e.e, -ga); sA(k, e.c, -gb);
+          b[k] -= p * (I0 - ga * vbe - gb * vbc);
+        }
+      } else if (e.t === 'J') {
+        const p = e.pol, vg = V(e.g), vd = V(e.d), vs = V(e.s);
+        const f = (g_, d_, s_) => p * jfetI(p * (g_ - s_), p * (d_ - s_), e);
+        const I0 = f(vg, vd, vs), h = 1e-6;
+        const dg = (f(vg + h, vd, vs) - I0) / h, dd = (f(vg, vd + h, vs) - I0) / h + GMIN, ds = (f(vg, vd, vs + h) - I0) / h - GMIN;
+        // drain current I0 flows into the drain, out of the source
+        const lin = I0 - dg * vg - dd * vd - ds * vs;
+        if (e.d >= 0) { sA(e.d, e.g, dg); sA(e.d, e.d, dd); sA(e.d, e.s, ds); b[e.d] -= lin; }
+        if (e.s >= 0) { sA(e.s, e.g, -dg); sA(e.s, e.d, -dd); sA(e.s, e.s, -ds); b[e.s] += lin; }
+      }
+    }
+    xn = solveDense(A, b, n);
+    let conv = true;
+    for (let i = 0; i < n; i++) { if (Math.abs(xn[i] - x[i]) > 1e-6 + 1e-4 * Math.abs(xn[i])) conv = false; x[i] = xn[i]; }
+    if (conv && it > 0 && !limited) break;
+  }
+  // update capacitor history and supply current limiting
+  for (const e of net.els) {
+    if (e.t === 'C') e.v = V(e.a) - V(e.b);
+    else if (e.t === 'V' && e.ilim != null) {
+      const vt_ = V(e.a) - V(e.b), set = e.f(t);
+      const I = e.cc ? e.ilim : (set - vt_) * e.g;
+      e.iout = I; e.vout = vt_;
+      if (!e.cc && I > e.ilim && e.ilim > 0) e.cc = true;
+      else if (e.cc && vt_ > set) e.cc = false;
+      if (e.ilim === 0) e.cc = false;
+    } else if (e.t === 'V') e.iout = (e.f(t) - (V(e.a) - V(e.b))) * e.g;
+  }
+}
+
+/* ---- run loop: steps in simulated time, keeps a buffer for meters and the scope ---- */
+const RB = 24000;
+const BUF = { t: new Float64Array(RB), ch: {}, head: 0, count: 0 };
+const CHS = [];   // [name, fn(x) -> value]
+let X = new Float64Array(0), lastReal = performance.now(), lastMeter = 0;
+const CAPSTATE = {};
+function rebuild() {
+  if (NET) NET.els.forEach(e => { if (e.t === 'C') CAPSTATE[e.key] = e.v; });
+  NET = buildNet();
+  NET.els.forEach(e => { if (e.t === 'C' && CAPSTATE[e.key] != null) e.v = CAPSTATE[e.key]; });
+  X = new Float64Array(NET.n);
+  // probe channels
+  CHS.length = 0;
+  const V = i => (x => i == null ? 0 : i >= 0 ? x[i] : 0);
+  const diff = (a, b, r) => a == null || b == null ? (() => 0) : (x => ((a >= 0 ? x[a] : 0) - (b >= 0 ? x[b] : 0)) / r);
+  const mk = (name, fn) => { CHS.push([name, fn]); BUF.ch[name] = BUF.ch[name] || new Float32Array(RB); };
+  for (const p in NET.P) {
+    if (p === 'sc') { const [a, b] = NET.P.sc; mk('sc1', V(a)); mk('sc2', V(b)); continue; }
+    const [vo, ma, a20, com] = NET.P[p];
+    mk(p + 'v', diff(vo, com, 1)); mk(p + 'ma', diff(ma, com, 1)); mk(p + 'a20', diff(a20, com, 0.01));
+  }
+  [1, 2, 3].forEach(k => { const d = NET.probes['led' + k]; mk('led' + k, d ? (x => { const v = (d.a >= 0 ? x[d.a] : 0) - (d.k >= 0 ? x[d.k] : 0); return diodeIV(v, d)[0]; }) : () => 0); });
+  BUF.count = 0; BUF.head = 0;
+}
+function bufPush(t) {
+  const h = BUF.head; BUF.t[h] = t;
+  for (const [name, fn] of CHS) BUF.ch[name][h] = fn(X);
+  BUF.head = (h + 1) % RB; BUF.count = Math.min(BUF.count + 1, RB);
+}
+const bufIdx = k => (BUF.head - BUF.count + k + RB) % RB;   // k = 0 oldest .. count-1 newest
+function simFrame(now) {
+  const real = Math.min(0.1, (now - lastReal) / 1000); lastReal = now;
+  if (!NET) rebuild();
+  const net = NET;
+  let fmax = 0; if (net.usesFG) fmax = fgFreq(); if (net.usesMains) fmax = Math.max(fmax, 50);
+  const S = inst.sc, sweep = TDIV[S.t] === 'XY' ? (fmax ? 2 / fmax : 0.02) : TDIV[S.t] * 10;
+  let dt = fmax ? 1 / (fmax * 100) : 2e-3;
+  const scopeUsed = S.on && (net.P.sc[0] != null || net.P.sc[1] != null);
+  if (scopeUsed) dt = Math.min(dt, sweep / 400);
+  dt = Math.max(dt, 2e-9);
+  const budget = net.nl.length ? 900 : 2500;
+  let steps = Math.min(budget, Math.ceil(real / dt));
+  if (fmax || scopeUsed) steps = Math.min(budget, Math.max(steps, Math.ceil(Math.min(2.2 * sweep, budget * dt) / dt)));
+  if (!net.n) { SIM.t += real; bufPush(SIM.t); }
+  else for (let s = 0; s < steps; s++) { SIM.t += dt; stepNet(net, X, SIM.t, dt); bufPush(SIM.t); }
+  // supplies and LEDs
+  inst.ps.forEach((P_, i) => { const e = net.probes['ps' + i]; SIM.psV[i] = e ? e.vout || 0 : P_.v; SIM.psI[i] = e ? Math.max(0, e.iout || 0) : 0; });
+  [1, 2, 3].forEach(k => {
+    const I = stat('led' + k, fmax).mean; SIM.led[k] = Math.max(0, I);
+    if (I > 0.06 && !inst.burnt['LED' + k]) { inst.burnt['LED' + k] = true; SIM.alerts.push('احترق الثنائي الضوئي ' + k + ': مرّ فيه تيار ' + (I * 1000).toFixed(0) + ' mA. ضع مقاومة على التوالي معه (مثلاً 470 Ω أو 1 KΩ).'); invalidate(); save(); }
+  });
+  // fuses of the mA jacks (2 A)
+  [...inst.dm.map((M, i) => [M, 'DM' + i]), [inst.bm, 'BM']].forEach(([M, p]) => {
+    if (!M.fuse) return; const st = stat(p + 'ma', fmax);
+    if (Math.abs(st.mean) > 2.2 || st.rms > 2.2) { M.fuse = false; SIM.alerts.push('احترق فيوز مدخل mA في ' + (p === 'BM' ? 'الملتيميتر المكتبي' : 'الملتيميتر ' + (+p[2] + 1)) + ': مرّ تيار أكبر من 2 A. لا تربط مدخل mA على التوازي مع مصدر.'); invalidate(); save(); }
+  });
+  if (now - lastMeter > 330) { lastMeter = now; updateMeters(fmax); }
+  drawScopeTrace(sweep, fmax);
+}
+// mean, rms (ac part) and frequency of a channel over the last whole periods
+function stat(name, fmax, win) {
+  const a = BUF.ch[name]; if (!a || !BUF.count) return { mean: 0, rms: 0, f: 0 };
+  const tEnd = BUF.t[bufIdx(BUF.count - 1)];
+  const W = win || (fmax ? Math.max(1, Math.round(0.06 * fmax)) / fmax : 0.02);
+  let k0 = BUF.count - 1; while (k0 > 0 && tEnd - BUF.t[bufIdx(k0 - 1)] <= W) k0--;
+  let s = 0, s2 = 0, m = 0;
+  for (let k = k0; k < BUF.count; k++) { const v = a[bufIdx(k)]; s += v; m++; }
+  const mean = s / m;
+  let cross = 0, firstT = null, lastT = null, prev = null;
+  for (let k = k0; k < BUF.count; k++) {
+    const v = a[bufIdx(k)] - mean; s2 += v * v;
+    if (prev != null && prev < 0 && v >= 0) { const tt = BUF.t[bufIdx(k)]; if (firstT == null) firstT = tt; else cross++; lastT = tt; }
+    prev = v;
+  }
+  return { mean, rms: Math.sqrt(s2 / m), f: cross && lastT > firstT ? cross / (lastT - firstT) : 0 };
+}
+
+/* ---- meter readings in 3½-digit format ---- */
+const RANGE = {   // full scale and decimals shown
+  DCV200m: [0.2, 1, 1e3], DCV2: [2, 3, 1], DCV20: [20, 2, 1], DCV200: [200, 1, 1], DCV1000: [1000, 0, 1],
+  ACV200m: [0.2, 1, 1e3], ACV2: [2, 3, 1], ACV20: [20, 2, 1], ACV200: [200, 1, 1], ACV750: [750, 0, 1],
+  DCA20u: [20e-6, 2, 1e6], DCA200u: [200e-6, 1, 1e6], DCA20m: [0.02, 2, 1e3], DCA200m: [0.2, 1, 1e3], DCA2: [2, 3, 1], DCA20: [20, 2, 1],
+  ACA200m: [0.2, 1, 1e3], ACA2: [2, 3, 1], ACA20: [20, 2, 1],
+  OHM200: [200, 1, 1], OHM2k: [2e3, 3, 1e-3], OHM20k: [2e4, 2, 1e-3], OHM200k: [2e5, 1, 1e-3], OHM2M: [2e6, 3, 1e-6], OHM20M: [2e7, 2, 1e-6], OHM200M: [2e8, 1, 1e-6],
+  CAP20n: [20e-9, 2, 1e9], CAP2u: [2e-6, 3, 1e6], CAP200u: [200e-6, 1, 1e6], HZ20k: [2e4, 3, 1e-3], HZ200k: [2e5, 2, 1e-3],
+};
+function fmt(v, pos) {
+  const r = RANGE[pos]; if (!r) return '0';
+  if (Math.abs(v) > r[0] * 0.9995) return (v < 0 ? '-' : '') + '1' + '   '.slice(0, 0);
+  const s = (v * r[2]).toFixed(r[1]);
+  return s === '-0.000' || s === '-0.00' || s === '-0.0' ? s.slice(1) : s;
+}
+function meterValue(M, p, fmax) {
+  if (!NET) return '';
+  const pos = M.pos;
+  const vst = stat(p + 'v', fmax);
+  if (/^DCV/.test(pos)) return fmt(vst.mean, pos);
+  if (/^ACV/.test(pos)) return fmt(vst.rms, pos);
+  if (/^HZ/.test(pos)) return vst.rms < 0.05 ? fmt(0, pos) : fmt(vst.f, pos);
+  if (/^(DCA|ACA)/.test(pos)) {
+    const big = pos === 'DCA20' || pos === 'ACA20';
+    const st = stat(p + (big ? 'a20' : 'ma'), fmax);
+    return /^DCA/.test(pos) ? fmt(st.mean, pos) : fmt(st.rms, pos);
+  }
+  if (/^OHM/.test(pos)) {
+    const o = NET.probes[p + 'ohm']; if (!o) return '1';
+    const v = vst.mean, i = o.it - v / o.rp;
+    if (v > o.voc * 0.97 || i <= 0) return '1';
+    return fmt(v / i, pos);
+  }
+  if (pos === 'DIODE') { const o = NET.probes[p + 'ohm']; const v = vst.mean; if (!o || v > 2) return '1'; return Math.max(0, v).toFixed(3); }
+  if (/^CAP/.test(pos)) return fmt(NET.caps[p] || 0, pos);
+  if (pos === 'HFE') return '0';
+  return '';
+}
+function updateMeters(fmax) {
+  inst.dm.forEach((M, i) => { if (!M.hold) M.shown = M.on ? meterValue(M, 'DM' + i, fmax) : ''; });
+  if (!inst.bm.hold) inst.bm.shown = inst.bm.on ? meterValue(inst.bm, 'BM', fmax) : '';
+  renderReadings();
+}
+
+/* ---- oscilloscope trace ---- */
+let lastTrace = ['', ''];
+function drawScopeTrace(sweep, fmax) {
+  const S = inst.sc, sc = scopeScreen; if (!sc) return;
+  if (!S.on) { sc.tr1.setAttribute('d', ''); sc.tr2.setAttribute('d', ''); return; }
+  const n = BUF.count; if (n < 2) return;
+  const a1 = BUF.ch.sc1, a2 = BUF.ch.sc2;
+  const v1 = VDIV[S.v1], v2 = VDIV[S.v2];
+  const val = (ch, k) => { const a = ch === 1 ? a1 : a2; return a ? a[bufIdx(k)] : 0; };
+  // AC coupling removes the average over the buffer window
+  const avg = ch => { const a = ch === 1 ? a1 : a2; if (!a) return 0; let s = 0, m = 0; const tEnd = BUF.t[bufIdx(n - 1)]; for (let k = n - 1; k >= 0 && tEnd - BUF.t[bufIdx(k)] < Math.max(sweep, fmax ? 1 / fmax : 0.02); k--) { s += a[bufIdx(k)]; m++; } return m ? s / m : 0; };
+  const off = { 1: S.c1 === 'AC' ? avg(1) : 0, 2: S.c2 === 'AC' ? avg(2) : 0 };
+  const sig = (ch, k) => { const c = ch === 1 ? S.c1 : S.c2; if (c === 'GND') return 0; return val(ch, k) - off[ch]; };
+  const yOf = (v, vd, pos) => sc.sy + sc.sh / 2 - (v / vd) * (sc.sh / 8) - pos * sc.sh / 2;
+  if (TDIV[S.t] === 'XY') {
+    let d = ''; const k0 = Math.max(0, n - 1500);
+    for (let k = k0; k < n; k++) { const xx = clamp(sc.sx + sc.sw / 2 + (sig(1, k) / v1) * (sc.sw / 10) + S.ph * sc.sw / 2, sc.sx, sc.sx + sc.sw), yy = clamp(yOf(sig(2, k), v2, S.p2), sc.sy, sc.sy + sc.sh); d += (d ? 'L' : 'M') + xx.toFixed(1) + ' ' + yy.toFixed(1); }
+    sc.tr1.setAttribute('d', d); sc.tr2.setAttribute('d', ''); return;
+  }
+  const tEnd = BUF.t[bufIdx(n - 1)];
+  // trigger: latest crossing of the level that still leaves a full sweep after it
+  const srcCh = S.src === 'CH2' ? 2 : 1, lvlV = S.lvl * 4 * (srcCh === 1 ? v1 : v2);
+  let k0 = -1;
+  if (S.src === 'LINE' && NET.usesMains) {
+    for (let k = n - 2; k > 0; k--) { const t = BUF.t[bufIdx(k)]; if (tEnd - t < sweep) continue; if (Math.floor(t * 50) !== Math.floor(BUF.t[bufIdx(k - 1)] * 50)) { k0 = k; break; } }
+  } else {
+    for (let k = n - 2; k > 0; k--) {
+      if (tEnd - BUF.t[bufIdx(k)] < sweep) continue;
+      const a = sig(srcCh, k - 1), b = sig(srcCh, k);
+      if (a < lvlV && b >= lvlV) { k0 = k; break; }
+    }
+  }
+  if (k0 < 0) {
+    if (S.tmode === 'NORM') return;            // keeps the last trace
+    k0 = 0; while (k0 < n - 1 && tEnd - BUF.t[bufIdx(k0)] > sweep) k0++;
+  }
+  const t0 = BUF.t[bufIdx(k0)] - S.ph * sweep / 2;
+  const trace = (ch, vd, pos, inv, add) => {
+    let d = '', step = Math.max(1, Math.floor((n - k0) / 700));
+    for (let k = Math.max(0, k0 - 400); k < n; k += 1) {
+      const t = BUF.t[bufIdx(k)]; if (t < t0) continue; if (t > t0 + sweep) break;
+      if ((k - k0) % step) continue;
+      let v = add ? sig(1, k) + (inv ? -1 : 1) * sig(2, k) : sig(ch, k) * (inv ? -1 : 1);
+      const xx = sc.sx + ((t - t0) / sweep) * sc.sw, yy = clamp(yOf(v, vd, pos), sc.sy - 1, sc.sy + sc.sh + 1);
+      d += (d ? 'L' : 'M') + xx.toFixed(1) + ' ' + yy.toFixed(1);
+    }
+    return d;
+  };
+  let d1 = '', d2 = '';
+  if (S.mode === 'CH1' || S.mode === 'DUAL') d1 = trace(1, v1, S.p1, false, false);
+  if (S.mode === 'CH2' || S.mode === 'DUAL') d2 = trace(2, v2, S.p2, S.inv, false);
+  if (S.mode === 'ADD') d1 = trace(1, v1, S.p1, S.inv, true);
+  sc.tr1.setAttribute('d', d1); sc.tr2.setAttribute('d', d2);
+}
+
+/* ================= wires ================= */
+const undoStack = [];
+function pushUndo() { undoStack.push(JSON.stringify(state.wires)); if (undoStack.length > 60) undoStack.shift(); $('undo-btn').disabled = false; }
+function undo() { if (!undoStack.length) return; state.wires = JSON.parse(undoStack.pop()); state.sel = null; $('undo-btn').disabled = !undoStack.length; wiresChanged(); }
+function wiresChanged() { invalidate(); renderWires(); save(); $('del-wire').disabled = state.sel == null; }
+let drag = null, pending = null;
+function svgPt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function termAt(e) { const t = document.elementFromPoint(e.clientX, e.clientY); const g = t && t.closest ? t.closest('[data-tid]') : null; return g ? g.dataset.tid : null; }
+function wirePath(x1, y1, x2, y2) { const d = Math.hypot(x2 - x1, y2 - y1), sag = Math.min(50, d * 0.18) + 5; return `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}`; }
+function drawTemp(pt) {
+  gTemp.textContent = ''; gTerms.querySelectorAll('.term.src').forEach(t => t.classList.remove('src'));
+  const src = drag ? drag.from : pending; if (!src) return;
+  const t = TERMS[src]; const tg = gTerms.querySelector(`[data-tid="${src}"]`); if (tg) tg.classList.add('src');
+  if (pt) el('path', { d: wirePath(t.x, t.y, pt.x, pt.y), class: 'temp', stroke: COLORS[state.color] }, gTemp);
+}
+function addWire(a, b) {
+  if (a === b || state.wires.some(w => (w.a === a && w.b === b) || (w.a === b && w.b === a))) return;
+  pushUndo(); state.wires.push({ a, b, c: state.color }); state.sel = null; wiresChanged();
+}
+function renderWires() {
+  gWires.textContent = '';
+  state.wires.forEach((w, i) => {
+    const a = TERMS[w.a], b = TERMS[w.b]; if (!a || !b) return;
+    const d = wirePath(a.x, a.y, b.x, b.y);
+    const g = el('g', { class: 'wire', 'data-wi': i }, gWires);
+    el('path', { d, class: 'wire-shadow' }, g);
+    el('path', { d, class: 'wire-core', stroke: COLORS[w.c] || COLORS.red }, g);
+    if (state.sel === i) el('path', { d, class: 'wire-sel' }, g);
+    [a, b].forEach(t => el('circle', { cx: t.x, cy: t.y, r: 5.2, fill: COLORS[w.c], stroke: 'rgba(0,0,0,.4)', 'stroke-width': .8 }, g));
+  });
+}
+gTerms.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-tid]'); if (!g) return;
+  if (!e.isPrimary || pinch) { drag = null; pending = null; drawTemp(); return; }
+  e.preventDefault(); e.stopPropagation();
+  const id = g.dataset.tid;
+  if (pending && pending !== id) { const p = pending; pending = null; drawTemp(); addWire(p, id); return; }
+  if (pending === id) { pending = null; drawTemp(); return; }
+  drag = { from: id, moved: false, sx: e.clientX, sy: e.clientY }; drawTemp(svgPt(e));
+});
+window.addEventListener('pointermove', e => {
+  if (drag) { if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 5) drag.moved = true; drawTemp(svgPt(e)); }
+  else if (pending) drawTemp(svgPt(e));
+});
+window.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const from = drag.from, moved = drag.moved; drag = null;
+  const to = termAt(e);
+  if (to && to !== from) { drawTemp(); addWire(from, to); return; }
+  if (!moved) { pending = from; drawTemp(svgPt(e)); return; }
+  drawTemp();
+});
+gWires.addEventListener('pointerdown', e => { const g = e.target.closest('[data-wi]'); if (!g) return; e.stopPropagation(); state.sel = +g.dataset.wi; renderWires(); $('del-wire').disabled = false; });
+function deleteSelected() { if (state.sel == null) return; pushUndo(); state.wires.splice(state.sel, 1); state.sel = null; wiresChanged(); }
+$('del-wire').addEventListener('click', deleteSelected);
+$('undo-btn').addEventListener('click', undo);
+$('clear-wires').addEventListener('click', () => { if (!state.wires.length) return; pushUndo(); state.wires = []; state.sel = null; wiresChanged(); });
+$('ghost-wires').addEventListener('click', e => { const on = svg.classList.toggle('ghost'); e.currentTarget.setAttribute('aria-pressed', String(on)); });
+window.addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 'Escape') { pending = null; drag = null; drawTemp(); if (state.sel != null) { state.sel = null; renderWires(); $('del-wire').disabled = true; } }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && state.sel != null) { e.preventDefault(); deleteSelected(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+});
+
+/* ================= view: zoom, pan, focus on a device, full screen ================= */
+const FULL = { x: 0, y: 0, w: 1600, h: 750 };
+let view = Object.assign({}, FULL), pinch = null, pan = null;
+function setView(v) {
+  const ar = FULL.h / FULL.w;
+  v.w = clamp(v.w, 120, FULL.w); v.h = v.w * ar;
+  v.x = clamp(v.x, FULL.x - v.w * 0.1, FULL.x + FULL.w - v.w * 0.9); v.y = clamp(v.y, FULL.y - v.h * 0.1, FULL.y + FULL.h - v.h * 0.9);
+  view = v; svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
+}
+function zoomAt(f, cxp, cyp) {
+  const r = svg.getBoundingClientRect();
+  const fx = cxp == null ? 0.5 : (cxp - r.left) / r.width, fy = cyp == null ? 0.5 : (cyp - r.top) / r.height;
+  const px = view.x + fx * view.w, py = view.y + fy * view.h, w = clamp(view.w / f, 120, FULL.w), h = w * FULL.h / FULL.w;
+  setView({ x: px - fx * w, y: py - fy * h, w, h });
+}
+$('zoom-in').addEventListener('click', () => zoomAt(1.4));
+$('zoom-out').addEventListener('click', () => zoomAt(1 / 1.4));
+$('zoom-reset').addEventListener('click', () => setView(Object.assign({}, FULL)));
+svg.addEventListener('wheel', e => { if (e.target.closest('[data-ctl]')) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+const touches = new Map();
+svg.addEventListener('pointerdown', e => {
+  if (e.target.closest('[data-tid]') || e.target.closest('[data-wi]') || e.target.closest('[data-ctl]')) return;
+  pending = null; drawTemp(); if (state.sel != null) { state.sel = null; renderWires(); $('del-wire').disabled = true; }
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), v: Object.assign({}, view) }; pan = null; }
+  else pan = { x: e.clientX, y: e.clientY, v: Object.assign({}, view) };
+  try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+});
+svg.addEventListener('pointermove', e => {
+  if (!touches.has(e.pointerId)) return;
+  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const r = svg.getBoundingClientRect();
+  if (pinch && touches.size === 2) {
+    const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const w = clamp(pinch.v.w * pinch.d / d, 120, FULL.w), h = w * FULL.h / FULL.w;
+    const fx = (mx - r.left) / r.width, fy = (my - r.top) / r.height;
+    setView({ x: pinch.v.x + fx * pinch.v.w - fx * w, y: pinch.v.y + fy * pinch.v.h - fy * h, w, h });
+  } else if (pan) {
+    setView({ x: pan.v.x - (e.clientX - pan.x) * pan.v.w / r.width, y: pan.v.y - (e.clientY - pan.y) * pan.v.h / r.height, w: pan.v.w, h: pan.v.h });
+  }
+});
+const endTouch = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; if (!touches.size) pan = null; };
+svg.addEventListener('pointerup', endTouch); svg.addEventListener('pointercancel', endTouch);
+const pad = (b, m) => [b[0] - m, b[1] - m, b[2] + 2 * m, b[3] + 2 * m];
+
+function focusOn(b) {
+  const ar = FULL.h / FULL.w; let w = b[2], h = b[3];
+  if (h / w > ar) w = h / ar; h = w * ar;
+  setView({ x: b[0] + b[2] / 2 - w / 2, y: b[1] + b[3] / 2 - h / 2, w, h });
+}
+// buttons that zoom onto each device (built once the board is drawn and the devices placed)
+function buildDevices() {
+  ['لوحة العناصر', 'مولد الإشارة', 'راسم الإشارة', 'ملتيميتر 1', 'ملتيميتر 2', 'ملتيميتر 3', 'ملتيميتر 4', 'الملتيميتر المكتبي', 'المجهز 1', 'المجهز 2']
+    .map(n => [n, pad(PLACED[n], 8)]).concat([['البورد كامل', [0, 0, 1600, 750]]])
+    .forEach(([name, b]) => { const btn = document.createElement('button'); btn.textContent = name; btn.addEventListener('click', () => focusOn(b)); $('devs').appendChild(btn); });
+}
+const boardCol = $('board-col');
+const isFull = () => document.fullscreenElement === boardCol || boardCol.classList.contains('full');
+function syncFull() { const f = isFull(); $('full-btn').textContent = f ? '✕ خروج' : '⛶ كامل الشاشة'; document.body.style.overflow = boardCol.classList.contains('full') ? 'hidden' : ''; }
+// the board always fills the window at once; real browser full screen is tried on top when the page allows it
+// (inside some viewers the request never answers, so the page must not wait for it)
+let apiFull = false;
+function exitFull() {
+  boardCol.classList.remove('full');
+  if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (e) {} }
+  apiFull = false; syncFull(); setTimeout(() => setView(Object.assign({}, view)), 50);
+}
+$('full-btn').addEventListener('click', () => {
+  if (isFull()) { exitFull(); return; }
+  boardCol.classList.add('full'); syncFull();
+  try {
+    if (document.fullscreenEnabled && boardCol.requestFullscreen) {
+      const p = boardCol.requestFullscreen();
+      if (p && p.then) p.then(() => { apiFull = true; syncFull(); }, () => {});
+    }
+  } catch (e) {}
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && apiFull) exitFull(); else syncFull(); });
+// capture phase: runs before the wire handler, so Esc first cancels a wire being drawn and only then leaves full screen
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && boardCol.classList.contains('full') && !pending && !drag && state.sel == null && $('guide').hidden) exitFull(); }, true);
+
+/* ================= side panel ================= */
+function renderReadings() {
+  const rows = [];
+  inst.dm.forEach((M, i) => rows.push(['ملتيميتر ' + (i + 1) + ' · ' + POSNAME(M.pos) + (M.on ? '' : ' · مطفأ'), M.on ? (M.shown || '') + ' ' + unitOf(M.pos) : '—']));
+  rows.push(['الملتيميتر المكتبي · ' + POSNAME(inst.bm.pos) + (inst.bm.on ? '' : ' · مطفأ'), inst.bm.on ? (inst.bm.shown || '') + ' ' + unitOf(inst.bm.pos) : '—']);
+  // labels carry the words, values stay numbers (so Arabic and numbers never mix in one readout)
+  inst.ps.forEach((S, i) => {
+    const cc = NET && NET.probes['ps' + i] && NET.probes['ps' + i].cc;
+    rows.push(['المجهز ' + (i + 1) + (S.on ? (cc ? ' · حد التيار 2 A' : '') : ' · مطفأ، مضبوط على ' + S.v.toFixed(1) + ' V'), S.on ? SIM.psV[i].toFixed(2) + ' V   ' + SIM.psI[i].toFixed(3) + ' A' : '—']);
+  });
+  rows.push(['مولد الإشارة' + (inst.fg.run ? ' · موجة ' + ['جيبية', 'مربعة', 'مثلثية'][inst.fg.wave] : ' · متوقف'), inst.fg.run ? fmtF(fgFreq()) + '   ' + fmtVpp(fgVpp()) : '—']);
+  const S = inst.sc;
+  rows.push(['راسم الإشارة' + (S.on ? ' · ' + S.mode : ' · مطفأ'), S.on ? `CH1 ${fmtV(VDIV[S.v1])}  CH2 ${fmtV(VDIV[S.v2])}  ${fmtT(TDIV[S.t])}` : '—']);
+  rows.push(['المحولة (مفتاح البورد)' + (inst.mains ? ' · تعمل' : ' · مطفأة'), inst.mains ? '6-0-6 V AC' : '—']);
+  $('readings').innerHTML = '';
+  rows.forEach(([k, v]) => { const d = document.createElement('div'); const s = document.createElement('span'); s.textContent = k; const b = document.createElement('b'); b.textContent = v; b.dir = 'ltr'; d.append(s, b); $('readings').appendChild(d); });
+  const al = $('alerts');
+  if (SIM.alerts.length) { al.hidden = false; al.innerHTML = ''; const s = document.createElement('strong'); s.textContent = 'تنبيه'; al.appendChild(s); SIM.alerts.slice(-3).forEach(t => { const p = document.createElement('p'); p.textContent = t; al.appendChild(p); }); }
+  else al.hidden = true;
+  $('repair').hidden = !(Object.keys(inst.burnt).length || inst.dm.some(M => !M.fuse) || !inst.bm.fuse);
+}
+const fmtF = f => f >= 1e6 ? +(f / 1e6).toFixed(3) + ' MHz' : f >= 1e3 ? +(f / 1e3).toFixed(3) + ' kHz' : +f.toFixed(2) + ' Hz';
+const fmtVpp = v => v >= 1 ? v.toFixed(2) + ' Vpp' : (v * 1000).toFixed(1) + ' mVpp';
+$('repair').addEventListener('click', () => { inst.burnt = {}; inst.dm.forEach(M => M.fuse = true); inst.bm.fuse = true; SIM.alerts = []; invalidate(); save(); renderReadings(); });
+
+/* ================= guide ================= */
+const GUIDE_SEEN = 'elab-guide-seen';
+$('guide-btn').addEventListener('click', () => { $('guide').hidden = false; $('guide-close').focus(); });
+$('guide-close').addEventListener('click', () => { $('guide').hidden = true; try { localStorage.setItem(GUIDE_SEEN, '1'); } catch (e) {} });
+$('guide').addEventListener('click', e => { if (e.target === $('guide')) $('guide-close').click(); });
+
+/* ================= start ================= */
+function renderSwatches() {
+  const sw = $('swatches');
+  Object.keys(COLORS).forEach(c => {
+    const b = document.createElement('button'); b.className = 'sw'; b.style.background = COLORS[c]; b.dataset.c = c; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', COLOR_NAMES[c]); b.title = COLOR_NAMES[c];
+    b.addEventListener('click', () => { state.color = c; sw.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-checked', String(x.dataset.c === c))); save(); });
+    sw.appendChild(b);
+  });
+  sw.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-checked', String(x.dataset.c === state.color)));
+}
+function renderStatic() { UPD.forEach(f => f()); }
+drawBoard();
+drawTerms();
+buildDevices();
+load();
+renderSwatches();
+renderWires();
+renderStatic();
+renderReadings();
+try { if (!localStorage.getItem(GUIDE_SEEN)) $('guide').hidden = false; } catch (e) {}
+function frame(now) {
+  try { simFrame(now); renderStatic(); } catch (err) { console.error(err); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>
