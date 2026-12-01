@@ -178,7 +178,7 @@ main.wrap{padding-block:16px 36px;display:grid;gap:14px}
       <p>هذا البورد نسخة من بورد مختبر أساسيات الإلكترونيك: لوحة العناصر في الوسط، والمقاييس والمجهزات حولها.</p>
       <ol>
         <li><b>ربط الأسلاك:</b> اسحب من نقطة توصيل إلى أخرى، أو اضغط النقطتين واحدة بعد الأخرى. اختر لون السلك من الشريط. اضغط على السلك لتحديده ثم «حذف السلك».</li>
-        <li><b>المجهز (DC POWER SUPPLY):</b> شغّله بالمفتاح الأحمر، واضبط الجهد بمقبض VOLTAGE (0 إلى 15 V). أقصى تيار 2 A.</li>
+        <li><b>المجهز TP-1305EC:</b> شغّله بزر POWER، واضبط الجهد بمقبضي VOLTAGE (COARSE للضبط السريع و FINE للدقيق) من 0 إلى 30 V، وحد التيار بمقبضي CURRENT حتى 5 A. المصباح الأخضر C.V. يعني جهداً ثابتاً، والأحمر C.C. يعني أن الدائرة وصلت حد التيار.</li>
         <li><b>مولد الإشارة VC2002:</b> WAVE يغيّر شكل الموجة، RANGE يغيّر مدى التردد، FADJ يضبط التردد، AADJ يضبط السعة، و 20dB و 40dB للتوهين. الإشارة تخرج من OUT والأرضي ⏚.</li>
         <li><b>المحولة على لوحة العناصر:</b> تعمل بمفتاح البورد البرتقالي على اليمين (المصباح الأحمر يضيء)، وتعطي 6 V – 0 – 6 V متناوب.</li>
         <li><b>الملتيميتر:</b> أدر القرص على الكمية والمدى، واربط COM مع VΩ للجهد والمقاومة، أو COM مع mA للتيار (على التوالي). القراءة "1" تعني تجاوز المدى.</li>
@@ -249,7 +249,7 @@ function drawTerms() {
       el('circle', { cx: t.x, cy: t.y, r: 4.6 * k, fill: '#6b5a4a', stroke: '#2a221b', 'stroke-width': .7 * k, class: 'hole' }, g);
       el('circle', { cx: t.x, cy: t.y, r: 2 * k, fill: '#111' }, g);
     } else {
-      const col = t.kind === 'red' ? ['#c8102e', '#6d0716'] : t.kind === 'gray' ? ['#c9c2a8', '#77705c'] : ['#2a2c31', '#000'];
+      const col = t.kind === 'red' ? ['#c8102e', '#6d0716'] : t.kind === 'gray' ? ['#c9c2a8', '#77705c'] : t.kind === 'green' ? ['#1f9a4a', '#0d5a28'] : ['#2a2c31', '#000'];
       el('circle', { cx: t.x, cy: t.y, r: 6.4 * k, fill: col[0], stroke: col[1], 'stroke-width': k, class: 'hole' }, g);
       el('circle', { cx: t.x, cy: t.y, r: 2.6 * k, fill: '#0c0c0c' }, g);
     }
@@ -261,7 +261,7 @@ const STORE = 'elab-v1';
 const state = { wires: [], sel: null, color: 'red' };
 const inst = {
   mains: false,                                             // board switch: the transformer on the panel
-  ps: [{ on: false, v: 5 }, { on: false, v: 5 }],            // DC supplies 0-15 V, 2 A
+  ps: [0, 1].map(() => ({ on: false, vc: 5, vf: 0, ic: 1, if: 0 })),   // DC supplies TP-1305EC: 0-30 V, current limit 0-5 A
   fg: { run: true, wave: 0, range: 2, k: 1, amp: 5, att20: false, att40: false, duty: 0.5 },
   dm: [0, 1, 2, 3].map(() => ({ on: true, pos: 'DCV20', hold: false, fuse: true, shown: '' })),
   bm: { on: true, pos: 'DCV20', hold: false, fuse: true, shown: '' },
@@ -370,9 +370,9 @@ function drawBoard() {
   place('ملتيميتر 3', [1047, 260, 106, 180], 1150, 300, 1.4, () => drawDMM(2, 1047, 260));
   place('ملتيميتر 4', [1160, 260, 106, 180], 1320, 300, 1.4, () => drawDMM(3, 1160, 260));
   place('مفتاح البورد', [1488, 150, 64, 150], 1500, 330, 1.2, () => drawMains(1520, 166));
-  place('المجهز 1', [491, 574, 152, 152], 452, 562, 1.08, () => drawPS(0, 497, 580));
+  place('المجهز 1', [491, 574, 152, 172], 470, 561, 1.0, () => drawPS(0, 497, 580));
   place('الملتيميتر المكتبي', [663, 464, 232, 108], 637, 568, 1.4, () => drawBench(669, 470));
-  place('المجهز 2', [915, 574, 152, 152], 985, 562, 1.08, () => drawPS(1, 921, 580));
+  place('المجهز 2', [915, 574, 152, 172], 985, 561, 1.0, () => drawPS(1, 921, 580));
   FONT_K = 1;
 }
 
@@ -485,7 +485,7 @@ function drawPanel() {
   // 1 kΩ resistors
   [['RA', 279, 373], ['RB', 416, 507]].forEach(([n, a, b]) => { resSym(PX(a), PX(b), PY(286), INK); T((PX(a) + PX(b)) / 2, PY(286) + 12.5, '1 KΩ', 7.2, INK, { 'font-weight': 700, 'font-style': 'italic' }); tp(n + 'a', a, 286, 'مقاومة 1 KΩ'); tp(n + 'b', b, 286, 'مقاومة 1 KΩ'); });
   // diodes (anode left, cathode right)
-  [[255, 136, 212], [299, 136, 212], [351, 136, 212], [399, 141, 216]].forEach(([py, a, b], i) => { L(PX(a), PY(py), PX(b), PY(py), INK, 1.35); diodeMark((PX(a) + PX(b)) / 2, PY(py), 0, INK); tp('D' + (i + 1) + 'a', a, py, 'ثنائي ' + (i + 1) + ': الأنود'); tp('D' + (i + 1) + 'k', b, py, 'ثنائي ' + (i + 1) + ': الكاثود'); });
+  [[255, 136, 212], [299, 136, 212], [351, 136, 212], [399, 141, 216]].forEach(([py, a, b], i) => { L(PX(a), PY(py), PX(b), PY(py), INK, 1.35); diodeMark((PX(a) + PX(b)) / 2, PY(py), 0, INK); T((PX(a) + PX(b)) / 2, PY(py) + 12, '0.7 V', 6.4, INK, { 'font-weight': 700, 'font-style': 'italic' }); tp('D' + (i + 1) + 'a', a, py, 'ثنائي سليكون ' + (i + 1) + ' (0.7 V): الأنود'); tp('D' + (i + 1) + 'k', b, py, 'ثنائي سليكون ' + (i + 1) + ' (0.7 V): الكاثود'); });
   // LEDs with their lamps and light arrows
   [[1, 281, 22, 95, [82, 257], 'red'], [2, 349, 22, 95, [89, 323], 'green'], [3, 412, 30, 100, [87, 389], 'red']].forEach(([k, py, a, b, lmp, col]) => {
     L(PX(a), PY(py), PX(b), PY(py), INK, 1.35); diodeMark((PX(a) + PX(b)) / 2, PY(py), 0, INK);
@@ -666,40 +666,54 @@ const unitOf = p => /^DCV/.test(p) ? (p === 'DCV200m' ? 'DC mV' : 'DC V') : /^AC
   : /^ACA/.test(p) ? 'AC ' + (p === 'ACA200m' ? 'mA' : 'A') : /^OHM/.test(p) ? (/k$/.test(p) ? 'kΩ' : /M$/.test(p) ? 'MΩ' : 'Ω') : /^CAP/.test(p) ? ({ CAP20n: 'nF', CAP2u: 'µF', CAP200u: 'µF' }[p])
   : /^HZ/.test(p) ? 'kHz' : p === 'DIODE' ? 'V →|' : 'hFE';
 
-/* ---- DC power supplies ZAOXIN PXN-1502A ---- */
+/* ---- DC power supplies Ahl Al Kawther TP-1305EC (0–30 V, 5 A) ---- */
+// output voltage = COARSE + FINE, current limit = COARSE + FINE; C.V. lamp in constant voltage, C.C. lamp at the current limit
+const psSetV = S => clamp(S.vc + S.vf, 0, 30), psSetI = S => clamp(S.ic + S.if, 0, 5);
 function drawPS(i, x, y) {
-  const w = 140, h = 140, S = inst.ps[i];
+  const w = 140, h = 160, S = inst.ps[i];
   R(x - 6, y - 6, w + 12, h + 12, '#3d332b', { rx: 3 });
-  R(x, y, w, h, '#ebe4cc', { rx: 4, stroke: '#a49c79' });
-  const meter = (my, max, lab, step) => {
-    R(x + 6, my, 64, 40, '#f4f4ef', { stroke: '#999' });
-    const cx = x + 38, cy = my + 38;
-    for (let k = 0; k <= 10; k++) { const a = (-50 + k * 10) * Math.PI / 180; L(cx + Math.sin(a) * 26, cy - Math.cos(a) * 26, cx + Math.sin(a) * (k % 2 ? 23 : 21), cy - Math.cos(a) * (k % 2 ? 23 : 21), '#222', .6); }
-    [0, 0.5, 1].forEach(f => { const a = (-50 + f * 100) * Math.PI / 180; T(cx + Math.sin(a) * 31, cy - Math.cos(a) * 31 + 2, String(+(max * f).toFixed(1)), 5, '#222'); });
-    T(cx, cy - 10, lab, 8, '#222', { 'font-weight': 700 });
-    const n = L(cx, cy, cx, cy - 24, '#e04a1a', .9);
-    return v => { const a = (-50 + clamp(v / max, 0, 1.05) * 100) * Math.PI / 180; n.setAttribute('x2', cx + Math.sin(a) * 24); n.setAttribute('y2', cy - Math.cos(a) * 24); };
-  };
-  const mv = meter(y + 6, 15, 'V'), ma = meter(y + 50, 2, 'A');
-  T(x + 104, y + 15, 'ZAOXIN', 8, '#222', { 'font-weight': 700 }); T(x + 104, y + 25, 'PXN-1502A', 5.5);
-  T(x + 104, y + 33, 'REGULATED DC', 4.6); T(x + 104, y + 39, 'POWER SUPPLY', 4.6);
-  const kv = knobGfx(x + 104, y + 60, 9, '#ecebe4');
-  T(x + 104, y + 78, 'VOLTAGE', 4.8);
-  ctl('ps' + i + '-v', { kind: 'cont', drag: true, step: 0.02, change: d => { S.v = clamp(Math.round((S.v + d * 15) * 100) / 100, 0, 15); }, title: 'VOLTAGE: جهد المجهز 0–15 V' }, kv.g);
-  const sw = el('g', {}, G);
-  el('rect', { x: x + 97, y: y + 102, width: 14, height: 18, rx: 1.5, fill: '#222', class: 'hl' }, sw);
-  const rocker = el('rect', { x: x + 99, y: y + 104, width: 10, height: 14, rx: 1, fill: '#e3261d' }, sw);
-  T(x + 104, y + 98, 'R.POWER', 4.4);
-  ctl('ps' + i + '-on', { kind: 'step', change: d => { if (d > 0) S.on = !S.on; }, title: 'مفتاح تشغيل المجهز' }, sw);
-  const led = C(x + 104, y + 89, 1.8, '#3a2b2b');
-  R(x + 8, y + 104, 70, 30, '#ece6d2', { stroke: '#888', 'stroke-width': .5 });
-  T(x + 20, y + 112, '−', 7); T(x + 43, y + 112, 'GND', 4.4); T(x + 66, y + 112, '+', 7);
-  term('PS' + i + 'n', x + 20, y + 124, 'black', 'المجهز ' + (i + 1) + ': −'); term('PS' + i + 'g', x + 43, y + 124, 'gray', 'المجهز ' + (i + 1) + ': GND (أرضي)'); term('PS' + i + 'p', x + 66, y + 124, 'red', 'المجهز ' + (i + 1) + ': +');
+  R(x, y, w, h, '#e8e7e1', { rx: 7, stroke: '#a7a69e' });
+  // brand strip
+  C(x + 10, y + 9, 3.6, '#2a62c8'); P(`M${x + 8} ${y + 9.5} q2 -3 4 0`, '#fff', .7);
+  T(x + 16, y + 11.5, 'Ahl Al Kawther', 5.2, '#2a4fa0', { 'text-anchor': 'start', 'font-weight': 700 });
+  T(x + 82, y + 11.5, 'TP-1305EC', 6, '#222', { 'font-weight': 700 });
+  R(x + 106, y + 4.5, 28, 9, '#f1f0ea', { stroke: '#9a998f', 'stroke-width': .5 }); T(x + 120, y + 11.3, '30V/5A', 5, '#222', { 'font-weight': 700 });
+  // display window: amps on the left, volts on the right (red 7-segment digits)
+  R(x + 6, y + 17, w - 12, 38, '#d6d5ce', { rx: 4 });
+  R(x + 9, y + 20, w - 18, 32, '#140808', { rx: 2 });
+  T(x + 22, y + 28, 'A', 6, '#ddd', { 'font-weight': 700 }); T(x + 116, y + 28, 'V', 6, '#ddd', { 'font-weight': 700 });
+  const dA = T(x + 43, y + 46, '', 13, '#ff2d1f', { class: 'seg', filter: 'url(#glow)' });
+  const dV = T(x + 98, y + 46, '', 13, '#ff2d1f', { class: 'seg', filter: 'url(#glow)' });
+  // control panel: CURRENT (fine, coarse) and VOLTAGE (fine, coarse) with the C.C. / C.V. lamps
+  R(x + 6, y + 60, w - 12, 62, '#efeee8', { rx: 3, stroke: '#c9c8c0', 'stroke-width': .5 });
+  const bracket = (cx, lab) => { P(`M${cx - 24} ${y + 72} v-4 h14 M${cx + 24} ${y + 72} v-4 h-14`, '#222', .8); T(cx, y + 70, lab, 6, '#222', { 'font-weight': 700 }); };
+  bracket(x + 37, 'CURRENT'); bracket(x + 103, 'VOLTAGE');
+  const kIf = knobGfx(x + 18, y + 89, 8, '#f4f4f2'), kIc = knobGfx(x + 54, y + 89, 9.5, '#f4f4f2');
+  const kVf = knobGfx(x + 86, y + 89, 8, '#f4f4f2'), kVc = knobGfx(x + 122, y + 89, 9.5, '#f4f4f2');
+  [[18, 'FINE'], [54, 'COARSE'], [86, 'FINE'], [122, 'COARSE']].forEach(([ox, l]) => T(x + ox, y + 108, l, 5, '#222'));
+  T(x + 36, y + 83, 'C.C.', 4.6, '#c8141c'); T(x + 104, y + 83, 'C.V.', 4.6, '#1d8a3a');
+  const ledCC = C(x + 36, y + 89, 2.4, '#4a1414', { stroke: '#222', 'stroke-width': .4 }), ledCV = C(x + 104, y + 89, 2.4, '#123a1c', { stroke: '#222', 'stroke-width': .4 });
+  ctl('ps' + i + '-vc', { kind: 'cont', drag: true, step: 0.02, change: d => { S.vc = clamp(Math.round((S.vc + d * 30) * 10) / 10, 0, 30); }, title: 'VOLTAGE COARSE: ضبط الجهد 0–30 V' }, kVc.g);
+  ctl('ps' + i + '-vf', { kind: 'cont', drag: true, step: 0.02, change: d => { S.vf = clamp(Math.round((S.vf + d) * 100) / 100, -1, 1); }, title: 'VOLTAGE FINE: ضبط دقيق للجهد ±1 V' }, kVf.g);
+  ctl('ps' + i + '-ic', { kind: 'cont', drag: true, step: 0.02, change: d => { S.ic = clamp(Math.round((S.ic + d * 5) * 100) / 100, 0, 5); }, title: 'CURRENT COARSE: حد التيار 0–5 A' }, kIc.g);
+  ctl('ps' + i + '-if', { kind: 'cont', drag: true, step: 0.02, change: d => { S.if = clamp(Math.round((S.if + d * 0.2) * 1000) / 1000, -0.2, 0.2); }, title: 'CURRENT FINE: ضبط دقيق لحد التيار' }, kIf.g);
+  // power push button and the output terminals
+  R(x + 6, y + 126, w - 12, 7, '#2a2a2a', { rx: 1 }); T(x + 30, y + 131.5, 'POWER', 5, '#fff', { 'font-weight': 700 });
+  T(x + 100, y + 131.5, '0-30V , 5A', 4.6, '#fff', { 'font-weight': 700 });
+  const pb = el('g', {}, G);
+  el('rect', { x: x + 14, y: y + 139, width: 20, height: 15, rx: 3, fill: '#d9d8d2', stroke: '#8f8e86', class: 'hl' }, pb);
+  const knobP = el('circle', { cx: x + 24, cy: y + 146.5, r: 5.4, fill: '#f6f6f4', stroke: '#777', 'stroke-width': .6 }, pb);
+  T(x + 10, y + 158, 'ON', 4, '#222'); T(x + 38, y + 158, 'OFF', 4, '#222');
+  ctl('ps' + i + '-on', { kind: 'step', change: d => { if (d > 0) S.on = !S.on; }, title: 'POWER: تشغيل وإطفاء المجهز' }, pb);
+  T(x + 76, y + 140, '−', 8, '#222', { 'font-weight': 700 }); T(x + 100, y + 140, 'GND', 5, '#222', { 'font-weight': 700 }); T(x + 124, y + 140, '+', 8, '#222', { 'font-weight': 700 });
+  term('PS' + i + 'n', x + 76, y + 150, 'black', 'المجهز ' + (i + 1) + ': −'); term('PS' + i + 'g', x + 100, y + 150, 'green', 'المجهز ' + (i + 1) + ': GND (أرضي)'); term('PS' + i + 'p', x + 124, y + 150, 'red', 'المجهز ' + (i + 1) + ': +');
   UPD.push(() => {
-    setKnob(kv, S.v / 15);
-    rocker.setAttribute('fill', S.on ? '#ff3d2e' : '#9b1a14'); rocker.setAttribute('y', S.on ? y + 104 : y + 106); rocker.setAttribute('height', S.on ? 14 : 12);
-    led.setAttribute('fill', S.on ? '#58ff6a' : '#3a2b2b');
-    mv(S.on ? SIM.psV[i] : 0); ma(S.on ? SIM.psI[i] : 0);
+    setKnob(kVc, S.vc / 30); setKnob(kVf, (S.vf + 1) / 2); setKnob(kIc, S.ic / 5); setKnob(kIf, (S.if + 0.2) / 0.4);
+    const cc = S.on && SIM.psCC[i];
+    dV.textContent = S.on ? SIM.psV[i].toFixed(SIM.psV[i] < 9.995 ? 2 : 1) : '';
+    dA.textContent = S.on ? SIM.psI[i].toFixed(2) : '';
+    ledCC.setAttribute('fill', cc ? '#ff2a1a' : '#4a1414'); ledCV.setAttribute('fill', S.on && !cc ? '#2bdc5a' : '#123a1c');
+    knobP.setAttribute('r', S.on ? 4.6 : 5.4); knobP.setAttribute('fill', S.on ? '#e6e6e2' : '#f6f6f4');
   });
 }
 
@@ -792,13 +806,13 @@ function drawMains(x, y) {
 
 /* ================= circuit simulator (time domain, nodal analysis + Newton) ================= */
 const VT = 0.02585, GMIN = 1e-12, GLEAK = 1e-10;
-const SIM = { t: 0, psV: [0, 0], psI: [0, 0], led: {}, alerts: [] };
+const SIM = { t: 0, psV: [0, 0], psI: [0, 0], psCC: [false, false], led: {}, alerts: [] };
 let NET = null;
 function invalidate() { NET = null; }
 const EARTH = ['FGg', 'SC1g', 'SC2g', 'PS0g', 'PS1g'];
 // device models
 const DEV = {
-  si: { Is: 2.5e-9, n: 1.75 },                       // 1N400x
+  si: { Is: 3e-15, n: 1 },                           // silicon diode: about 0.7 V when conducting (0.69 V at 1 mA, 0.73 V at 5 mA)
   led: { red: { Is: 8e-18, n: 2 }, green: { Is: 2.5e-20, n: 2 } },
   zener: [5.1, 9.1],                                  // zener voltages
   npn: { Is: 1e-14, bf: 160, br: 3 },
@@ -851,7 +865,7 @@ function buildNet() {
   // ---- instruments
   inst.ps.forEach((S, i) => {
     if (!S.on || !two('PS' + i + 'p', 'PS' + i + 'n')) { probes['ps' + i] = null; return; }
-    probes['ps' + i] = add({ t: 'V', a: node('PS' + i + 'p'), b: node('PS' + i + 'n'), g: 1 / 0.02, f: () => S.v, ilim: 2, cc: false, key: 'ps' + i });
+    probes['ps' + i] = add({ t: 'V', a: node('PS' + i + 'p'), b: node('PS' + i + 'n'), g: 1 / 0.02, f: () => psSetV(S), ilim: Math.max(psSetI(S), 1e-4), cc: false, key: 'ps' + i });
   });
   if (inst.fg.run && live('FGo')) {
     const F = fgFreq(), A = fgVpp() / 2, wv = inst.fg.wave, du = inst.fg.duty;
@@ -1044,7 +1058,7 @@ function simFrame(now) {
   if (!net.n) { SIM.t += real; bufPush(SIM.t); }
   else for (let s = 0; s < steps; s++) { SIM.t += dt; stepNet(net, X, SIM.t, dt); bufPush(SIM.t); }
   // supplies and LEDs
-  inst.ps.forEach((P_, i) => { const e = net.probes['ps' + i]; SIM.psV[i] = e ? e.vout || 0 : P_.v; SIM.psI[i] = e ? Math.max(0, e.iout || 0) : 0; });
+  inst.ps.forEach((P_, i) => { const e = net.probes['ps' + i]; SIM.psV[i] = e ? e.vout || 0 : psSetV(P_); SIM.psI[i] = e ? Math.max(0, e.iout || 0) : 0; SIM.psCC[i] = !!(e && e.cc); });
   [1, 2, 3].forEach(k => {
     const I = stat('led' + k, fmax).mean; SIM.led[k] = Math.max(0, I);
     if (I > 0.06 && !inst.burnt['LED' + k]) { inst.burnt['LED' + k] = true; SIM.alerts.push('احترق الثنائي الضوئي ' + k + ': مرّ فيه تيار ' + (I * 1000).toFixed(0) + ' mA. ضع مقاومة على التوالي معه (مثلاً 470 Ω أو 1 KΩ).'); invalidate(); save(); }
@@ -1328,7 +1342,7 @@ function renderReadings() {
   // labels carry the words, values stay numbers (so Arabic and numbers never mix in one readout)
   inst.ps.forEach((S, i) => {
     const cc = NET && NET.probes['ps' + i] && NET.probes['ps' + i].cc;
-    rows.push(['المجهز ' + (i + 1) + (S.on ? (cc ? ' · حد التيار 2 A' : '') : ' · مطفأ، مضبوط على ' + S.v.toFixed(1) + ' V'), S.on ? SIM.psV[i].toFixed(2) + ' V   ' + SIM.psI[i].toFixed(3) + ' A' : '—']);
+    rows.push(['المجهز ' + (i + 1) + (S.on ? (cc ? ' · وصل حد التيار ' + psSetI(S).toFixed(2) + ' A (C.C.)' : ' · جهد ثابت (C.V.)') : ' · مطفأ، مضبوط على ' + psSetV(S).toFixed(1) + ' V'), S.on ? SIM.psV[i].toFixed(2) + ' V   ' + SIM.psI[i].toFixed(3) + ' A' : '—']);
   });
   rows.push(['مولد الإشارة' + (inst.fg.run ? ' · موجة ' + ['جيبية', 'مربعة', 'مثلثية'][inst.fg.wave] : ' · متوقف'), inst.fg.run ? fmtF(fgFreq()) + '   ' + fmtVpp(fgVpp()) : '—']);
   const S = inst.sc;
