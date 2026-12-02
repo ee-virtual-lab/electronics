@@ -9,6 +9,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مختبر الإلكترونيك">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
 </head>
@@ -77,6 +79,18 @@ main.wrap{padding-block:16px 36px;display:grid;gap:14px}
 .board-col.full .board-wrap,.board-col:fullscreen .board-wrap{flex:1;min-height:0}
 .board-col.full #board,.board-col:fullscreen #board{height:100%}
 .board-col.full .hint,.board-col:fullscreen .hint{display:none}
+.board-col.full{height:100vh;height:100dvh}
+#board{-webkit-touch-callout:none}
+.fs-tip{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom, 0px));width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--ink);border:1px solid var(--copper);border-radius:12px;padding:8px 12px;font-size:.86rem;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.fs-tip span{flex:1;min-width:0}
+/* phones in full screen: one compact row of tools that scrolls sideways */
+@media (max-width:760px), (max-height:520px){
+  .board-col.full .bar,.board-col:fullscreen .bar{flex-wrap:nowrap;overflow-x:auto;padding:5px 8px;gap:6px;scrollbar-width:none}
+  .board-col.full .bar .grp,.board-col:fullscreen .bar .grp{flex-wrap:nowrap}
+  .board-col.full .bar .lbl,.board-col.full .bar .sep,.board-col:fullscreen .bar .lbl,.board-col:fullscreen .bar .sep{display:none}
+  .board-col.full .tb,.board-col:fullscreen .tb{padding:4px 9px;font-size:.78rem}
+  .board-col.full .sw,.board-col:fullscreen .sw{width:20px;height:20px}
+}
 /* dock under the board: devices and live readouts */
 .dock{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.6fr);gap:14px;align-items:start}
 @media (max-width:980px){.dock{grid-template-columns:minmax(0,1fr)}}
@@ -151,6 +165,7 @@ main.wrap{padding-block:16px 36px;display:grid;gap:14px}
         <button id="full-btn" class="tb accent" title="كامل الشاشة">⛶ كامل الشاشة</button>
       </div>
     </div>
+    <div class="fs-tip" id="fs-tip" hidden role="status"><span id="fs-tip-text"></span><button id="fs-tip-ok" class="tb">حسناً</button></div>
     <div class="board-wrap" id="board-wrap" dir="ltr">
       <svg id="board" viewBox="0 0 1600 750" role="application" aria-label="بورد مختبر أساسيات الإلكترونيك"></svg>
     </div>
@@ -1272,30 +1287,47 @@ $('zoom-in').addEventListener('click', () => zoomAt(1.4));
 $('zoom-out').addEventListener('click', () => zoomAt(1 / 1.4));
 $('zoom-reset').addEventListener('click', () => setView(Object.assign({}, FULL)));
 svg.addEventListener('wheel', e => { if (e.target.closest('[data-ctl]')) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
-const touches = new Map();
+// one finger (or the mouse) on an empty part of the board moves it
 svg.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || pinch) return;
   if (e.target.closest('[data-tid]') || e.target.closest('[data-wi]') || e.target.closest('[data-ctl]')) return;
   pending = null; drawTemp(); if (state.sel != null) { state.sel = null; renderWires(); $('del-wire').disabled = true; }
-  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), v: Object.assign({}, view) }; pan = null; }
-  else pan = { x: e.clientX, y: e.clientY, v: Object.assign({}, view) };
+  pan = { id: e.pointerId, x: e.clientX, y: e.clientY, v: Object.assign({}, view) };
   try { svg.setPointerCapture(e.pointerId); } catch (_) {}
 });
 svg.addEventListener('pointermove', e => {
-  if (!touches.has(e.pointerId)) return;
-  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (!pan || pan.id !== e.pointerId || pinch) return;
   const r = svg.getBoundingClientRect();
-  if (pinch && touches.size === 2) {
-    const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const w = clamp(pinch.v.w * pinch.d / d, 120, FULL.w), h = w * FULL.h / FULL.w;
-    const fx = (mx - r.left) / r.width, fy = (my - r.top) / r.height;
-    setView({ x: pinch.v.x + fx * pinch.v.w - fx * w, y: pinch.v.y + fy * pinch.v.h - fy * h, w, h });
-  } else if (pan) {
-    setView({ x: pan.v.x - (e.clientX - pan.x) * pan.v.w / r.width, y: pan.v.y - (e.clientY - pan.y) * pan.v.h / r.height, w: pan.v.w, h: pan.v.h });
-  }
+  setView({ x: pan.v.x - (e.clientX - pan.x) * pan.v.w / r.width, y: pan.v.y - (e.clientY - pan.y) * pan.v.h / r.height, w: pan.v.w, h: pan.v.h });
 });
-const endTouch = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; if (!touches.size) pan = null; };
-svg.addEventListener('pointerup', endTouch); svg.addEventListener('pointercancel', endTouch);
+const endPan = e => { if (pan && pan.id === e.pointerId) pan = null; };
+svg.addEventListener('pointerup', endPan); svg.addEventListener('pointercancel', endPan);
+// two fingers zoom and move the board wherever they land (terminals, knobs, wires included), using touch events,
+// which iOS Safari delivers reliably; a wire or knob turn the first finger began is cancelled
+const wrapEl = $('board-wrap');
+const tmid = (a, b) => [(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2];
+wrapEl.addEventListener('touchstart', e => {
+  if (e.touches.length < 2) return;
+  e.preventDefault();
+  const [a, b] = e.touches, [mx, my] = tmid(a, b);
+  pinch = { d: Math.max(10, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), mx, my, v: Object.assign({}, view) };
+  drag = null; pending = null; drawTemp(); knobDrag = null; pan = null;
+}, { passive: false });
+wrapEl.addEventListener('touchmove', e => {
+  if (!pinch) return;
+  e.preventDefault();
+  if (e.touches.length < 2) return;
+  const [a, b] = e.touches, [mx, my] = tmid(a, b), d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  const r = svg.getBoundingClientRect();
+  const w = clamp(pinch.v.w * pinch.d / Math.max(10, d), 120, FULL.w), h = w * FULL.h / FULL.w;
+  // the board point under the fingers when they landed stays under the fingers
+  const px = pinch.v.x + (pinch.mx - r.left) / r.width * pinch.v.w, py = pinch.v.y + (pinch.my - r.top) / r.height * pinch.v.h;
+  setView({ x: px - (mx - r.left) / r.width * w, y: py - (my - r.top) / r.height * h, w, h });
+}, { passive: false });
+const endPinch = e => { if (pinch && e.touches.length < 2) pinch = null; };
+wrapEl.addEventListener('touchend', endPinch); wrapEl.addEventListener('touchcancel', endPinch);
+// iOS: pinching the board must not zoom the whole page
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('#board-wrap')) e.preventDefault(); }, { passive: false }));
 const pad = (b, m) => [b[0] - m, b[1] - m, b[2] + 2 * m, b[3] + 2 * m];
 
 function focusOn(b) {
@@ -1316,13 +1348,26 @@ function syncFull() { const f = isFull(); $('full-btn').textContent = f ? '✕ �
 // (inside some viewers the request never answers, so the page must not wait for it)
 let apiFull = false;
 function exitFull() {
-  boardCol.classList.remove('full');
+  boardCol.classList.remove('full'); $('fs-tip').hidden = true;
   if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (e) {} }
   apiFull = false; syncFull(); setTimeout(() => setView(Object.assign({}, view)), 50);
 }
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalled = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+let tipTimer = null;
+function fullTips() {
+  const tips = [];
+  if (matchMedia('(pointer: coarse)').matches && innerHeight > innerWidth) tips.push('أدر الهاتف بالعرض حتى يكبر البورد ويملأ الشاشة.');
+  if (isIOS && !isInstalled()) tips.push('سفاري في الآيفون لا يسمح بإخفاء شريطه للمواقع. للشاشة الكاملة: زر المشاركة ⬆︎ ثم «إضافة إلى الشاشة الرئيسية»، وافتح المختبر من أيقونته.');
+  $('fs-tip-text').textContent = tips.join(' ');
+  $('fs-tip').hidden = !tips.length;
+  clearTimeout(tipTimer); if (tips.length) tipTimer = setTimeout(() => { $('fs-tip').hidden = true; }, 9000);
+}
+$('fs-tip-ok').addEventListener('click', () => { $('fs-tip').hidden = true; });
+addEventListener('resize', () => { if (!$('fs-tip').hidden && innerWidth > innerHeight && !(isIOS && !isInstalled())) $('fs-tip').hidden = true; });
 $('full-btn').addEventListener('click', () => {
   if (isFull()) { exitFull(); return; }
-  boardCol.classList.add('full'); syncFull();
+  boardCol.classList.add('full'); syncFull(); fullTips();
   try {
     if (document.fullscreenEnabled && boardCol.requestFullscreen) {
       const p = boardCol.requestFullscreen();
